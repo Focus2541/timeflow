@@ -201,7 +201,26 @@ const PRESETS=[
  {n:'สายราชการ/สาธารณสุข',d:'อายุ 28 · 24,000/ด. · ผ่อนรถ',age:28,job:'เจ้าหน้าที่สาธารณสุข',sal:24000,liv:13000,rent:3500,cash:60000,debts:[{n:'สินเชื่อรถยนต์',bal:350000,r:0.045,m:60}],car:{n:'รถเก๋งมือหนึ่ง',value:450000}},
  {n:'มนุษย์เงินเดือนเมืองกรุง',d:'อายุ 32 · 45,000/ด. · หนี้บัตร',age:32,job:'หัวหน้างานบริษัท',sal:45000,liv:27000,rent:9000,cash:220000,debts:[{n:'บัตรเครดิต',bal:60000,r:0.16,m:24}]},
  {n:'เจ้าของร้านกาแฟ',d:'อายุ 30 · ร้านกำไร ~26,000/ด.',age:30,job:'เจ้าของกิจการ',sal:0,self:1,liv:15000,rent:5000,cash:90000,debts:[{n:'สินเชื่อ SME',bal:200000,r:0.07,m:48}],biz:[{n:'ร้านกาแฟหน้าตลาด',cost:350000,base:26000,vol:0.25,hrs:45}]},
+ {n:'เจ้าของธุรกิจ SME',d:'อายุ 38 · บริษัทผลิตสินค้า พนักงาน 12 คน · มีครอบครัว',age:38,job:'กรรมการผู้จัดการ',sal:0,self:1,liv:35000,rent:0,cash:300000,debts:[],car:{n:'รถกระบะ 4 ประตู',value:850000},married:1,partnerInc:20000,kids:[{n:'น้องปลื้ม',age:8,school:'private'}],role:'sme',
+  co:{n:'บริษัท ไทยดีเลิศ จำกัด',base:900000,gm:0.38,p:1,staff:12,cpp:85000,wage:14000,fixed:60000,draw:60000,mkt:0,credit:2,cash:800000,od:0,odLim:1000000,eq:2000000,ins:false,yp:0,ar:[{amt:540000,m:1},{amt:540000,m:2}],loans:[{n:'เงินกู้ซื้อเครื่องจักร',bal:1500000,r:0.065,m:60}]}},
+ {n:'ทายาทมีทุน',d:'อายุ 27 · เงินสด 3 ล้าน + คอนโด + ที่ดินมรดก + หุ้น',age:27,job:'ทายาท (ยังไม่ทำงาน)',sal:30000,emp:0,liv:40000,rent:0,cash:3000000,debts:[],role:'heir',lv:'lux',
+  props:[{n:'คอนโดมรดกกลางเมือง',value:3200000,rent:11000,fee:2500},{n:'ที่ดินมรดก 2 ไร่',value:6000000,rent:0,fee:0,land:true}],st:{TBK:{q:10000,c:1480000,loan:0}}},
  {n:'กำหนดเอง (ใส่รายได้จริง)',d:'',custom:1}];
+const LV={save:{n:'ประหยัด',m:-0.15,h:50},norm:{n:'ปกติ',m:0,h:60},lux:{n:'หรูหรา',m:0.4,h:75}};
+const TIPS_SME='ลดเงินเดือนตัวเอง · ตัดงบการตลาด · เลิกจ้างบางส่วน · ขึ้นราคา · เติมเงินส่วนตัว · กู้ SME ระยะยาวมาแทน OD · ไม่รับออร์เดอร์ที่ให้เครดิตยาว';
+const ROLE_TIPS={
+ sme:{t:'เจ้าของธุรกิจ SME: บริหารให้รอด',b:`<div class="lesson">เงินบริษัทกับเงินส่วนตัวแยกกัน เงินเดือนตัวเองคือรายจ่ายของบริษัท ดูทุกอย่างในแท็บ “ธุรกิจ”</div>
+ <div class="lesson">ตัวเลขสำคัญที่สุดคือ “อยู่ได้แม้ไม่มียอดขาย” (เงินสด + OD ที่เหลือ ÷ รายจ่ายคงที่) ควรมีอย่างน้อย 3 เดือน</div>
+ <div class="lesson">ยอดขาย 60% เป็นเงินเชื่อ 2 เดือน ขายดีแต่เงินยังไม่เข้า ออร์เดอร์ใหญ่ที่ให้เครดิตยาวกินเงินทุนหมุนเวียน</div>
+ <div class="lesson">OD ใช้ขัดตาทัพระยะสั้น ดอกเบี้ย 7.5% เดินทุกเดือน และธนาคารลดวงเงินได้ตอนเศรษฐกิจแย่</div>
+ <div class="lesson">ถดถอยยอดหาย 30% วิกฤตหาย 50% ต้องพร้อม: ${TIPS_SME}</div>
+ <div class="lesson">ถ้าเงินบริษัทติดลบเกิน OD เกมจะดึงเงินส่วนตัวมาเติม ถ้ายังไม่พอบริษัทล้ม หนี้ที่ค้ำประกันไว้กลายเป็นหนี้ส่วนตัว</div>`},
+ heir:{t:'ทายาทมีทุน: รักษาทุนให้รอด',b:`<div class="lesson">เงินก้อนไม่ใช่รายได้ ดู “เงินพอใช้อีก” ในแท็บภาพรวมเสมอ</div>
+ <div class="lesson">กฎ 4%: ถ้าดึงเงินออมมาใช้เกิน 4% ต่อปีต่อเนื่อง เงินมีโอกาสหมดก่อนแก่ สิ้นปีเกมจะบอกว่าคุณดึงไปกี่ %</div>
+ <div class="lesson">ใช้ชีวิตหรูหรามีความสุขง่าย แต่ลดระดับทีหลังจะเครียด ปรับได้ที่แท็บครอบครัว</div>
+ <div class="lesson">ที่ดินเปล่าเสียภาษีที่ดินรกร้าง 0.3% และเพิ่มทุก 3 ปี จนถึง 3% ทำเกษตรเพื่อยกเว้นภาษีได้ที่แท็บลงทุน</div>
+ <div class="lesson">จะมีคนชวนลงทุน ขอยืม และขายฝันเยอะ อะไรที่การันตีผลตอบแทนสูงทุกเดือนมักเป็นแชร์ลูกโซ่</div>
+ <div class="lesson">ไปทำงานได้จากช่อง “งาน” หรือเอาทุนไปซื้อธุรกิจ/อสังหาฯ ให้เกิดรายได้ประจำ</div>`}};
 const ACH=[
  {id:'m1',n:'เงินล้านแรก',t:()=>nw()>=1e6},
  {id:'m10',n:'สิบล้าน',t:()=>nw()>=1e7},
@@ -216,7 +235,9 @@ const ACH=[
  {id:'fam',n:'ครอบครัวอบอุ่น',t:()=>S.married&&S.kids.length>0},
  {id:'noemg',n:'อายุ 40 ไม่เคยกดเงินสด',t:()=>S.age>=40&&!S.flags.everEmg},
  {id:'zen',n:'ใจสงบ',t:()=>S.stress<10&&S.happy>=85},
- {id:'ret',n:'เกษียณอย่างสง่างาม',t:()=>S.retired&&nw()>=S.living*12*25}];
+ {id:'ret',n:'เกษียณอย่างสง่างาม',t:()=>S.retired&&nw()>=S.living*12*25},
+ {id:'co10',n:'บริษัทรอด 10 ปี',t:()=>S.co&&!S.co.closed&&S.months>=120},
+ {id:'x2',n:'ทุนโต 2 เท่า',t:()=>S.nw0>0&&nw()>=S.nw0*2}];
 const SKEY=n=>'timeflow-th-slot'+n;
 let G=null,S=null,tab='sum',busy=false,slot=1;
 const Dk=()=>DIFF[G.diff];
@@ -245,16 +266,19 @@ function newPlayer(pi,name,ci){
  let p=PRESETS[pi];const num=id=>parseFloat($(id).value)||0;
  if(p.custom){const bal=num('#cDebt'),r=num('#cRate')/100,pay=num('#cPay'),sal=num('#cSal');
   p={age:clamp(num('#cAge'),18,70),job:$('#cJob').value||'พนักงาน',sal,self:sal<=0,liv:num('#cLiv'),rent:num('#cRent'),cash:num('#cCash'),pvd:num('#cPvd'),debts:bal>0?[{n:'หนี้เดิม',bal,r,pay}]:[]}}
- const emp=!p.self&&p.sal>0;
- const s={name,ci,age:p.age,year:2570,pos:0,months:0,job:p.job,salary:p.sal,employed:emp,self:!!p.self,unemp:0,skill:0,retired:false,
+ const emp=p.emp===0?false:(!p.self&&p.sal>0);
+ const s={name,ci,role:p.role||'',lv:p.lv||'norm',vent:[],age:p.age,year:2570,pos:0,months:0,job:p.job,salary:p.sal,employed:emp,self:!!p.self,unemp:0,skill:0,retired:false,
   living:p.liv,rentPart:p.rent||0,infl:1,cash:Math.round(p.cash*Dk().cash),stress:30,happy:60,ins:false,sideM:0,sideAmt:0,eco:'normal',ecoM:ri(8,18),mrr:0.068,
   debts:[],st:{},sh:{},fd:{},gold:{q:0,c:0},dep:0,bonds:[],props:[],biz:(p.biz||[]).map(b=>({...b,base0:b.base,cf:b.base})),lent:[],car:p.car?{...p.car}:null,
-  married:false,dating:false,dateM:0,partnerInc:0,kids:[],lastKid:-99,chronic:false,parentSup:0,
+  married:!!p.married,dating:false,dateM:0,partnerInc:p.partnerInc||0,kids:(p.kids||[]).map(k=>({...k})),lastKid:-99,chronic:false,parentSup:0,
   pvd:{rate:emp?0.05:0,bal:p.pvd!=null?p.pvd:(emp?Math.round(p.sal*0.1*12*Math.max(0,p.age-23)*0.7):0)},ssM:emp?Math.max(0,p.age-22)*12:0,ssBase:Math.min(p.sal,15000),pension:0,
   mk:{px:{},prev:{},h:{},nav:{},navPrev:{},gold:62000,goldPrev:62000},
   yr:newYr(),lastTax:0,lessons:[],hist:[],log:[],ach:{},flags:{hadDebt:p.debts.length>0},life:{badInt:0,scam:0,taxMiss:0},over:false,ended:false,lastDice:0,plan:null};
  s.debts=p.debts.map(d=>{let left=d.m;if(!left){const i=d.r/12;left=d.pay>d.bal*i?Math.ceil(i?-Math.log(1-d.bal*i/d.pay)/Math.log(1+i):d.bal/d.pay):360}
   return{n:d.n,bal:d.bal,r:d.r,left,pay:d.pay||Math.round(pmt(d.bal,d.r,left))}});
+ s.props=(p.props||[]).map((x,i)=>({kind:x.land?'land':'condo',price:x.value,own:false,land:!!x.land,vacant:false,held:0,id:i+1,...x}));
+ s.st=JSON.parse(JSON.stringify(p.st||{}));
+ if(p.co){const c=JSON.parse(JSON.stringify(p.co));c.loans=c.loans.map(l=>mkLoan(l.n,l.bal,l.r,l.m));s.co=c}
  STOCKS.forEach(x=>{s.mk.px[x.id]=x.p;s.mk.prev[x.id]=x.p;s.mk.h[x.id]=[x.p]});
  FUNDS.forEach(f=>{s.mk.nav[f.id]=10;s.mk.navPrev[f.id]=10});
  return s;
@@ -263,11 +287,14 @@ function newGame(){
  const n=+$('#pCount').value;slot=+$('#pSlot').value;
  G={diff:$('#pDiff').value,goal:$('#pGoal').value,cur:0,players:[],sw:false};
  for(let i=0;i<n;i++)G.players.push(newPlayer(+$('#ps'+i).value,$('#pn'+i).value||('ผู้เล่น '+(i+1)),i));
- G.players.forEach(p=>{S=p;S.hist.push(nw());log('เริ่มต้นชีวิตใหม่ อายุ '+S.age+' ปี')});
+ G.players.forEach(p=>{S=p;S.nw0=nw();S.goalRich=Math.max(1e7,Math.ceil(S.nw0*3/1e6)*1e6);S.yr.liq0=liquid();S.hist.push(nw());log('เริ่มต้นชีวิตใหม่ อายุ '+S.age+' ปี')});
  S=G.players[0];tab='sum';startUI();
  push(M('ยินดีต้อนรับ',`แต่ละช่องที่เดินผ่าน = 1 เดือน: รับเงินเดือน จ่ายค่าใช้จ่าย ผ่อนหนี้ ตลาดขยับ<br><br>ซื้อขายหุ้น กองทุน ทอง หุ้นกู้ ได้ตลอดเวลาจากแท็บด้านล่าง อสังหาฯ ธุรกิจ แต่งงาน มีลูก จะมาตามช่องบนกระดาน<br><br>สิ้นปียื่นภาษีและได้ “บทเรียนปีนี้” · พนักงานเกษียณที่ 60 · เกมจบที่อายุ 75${n>1?'<br><br>ผู้เล่นผลัดกันทอย แต่ละคนมีโลกของตัวเอง ตาของ '+esc(S.name)+' ก่อน':''}`));
+ G.players.forEach(p=>{const r=ROLE_TIPS[p.role];if(r)push(M(r.t+(n>1?' ('+p.name+')':''),r.b))});
 }
-function newYr(){return{sal:0,bonus:0,rent:0,biz:0,ss:0,taxFund:0,esg:0,pvd:0,ins:0,mint:0,badInt:0,scam:0,fun:0,medOut:0,medIns:0}}
+function newYr(){return{sal:0,bonus:0,rent:0,biz:0,ss:0,taxFund:0,esg:0,pvd:0,ins:0,mint:0,badInt:0,scam:0,fun:0,medOut:0,medIns:0,don:0,cfSum:0,badAR:0,liq0:0}}
+function migrate(g){g.players.forEach(p=>{p.lv=p.lv||'norm';p.vent=p.vent||[];p.role=p.role||'';p.yr=Object.assign(newYr(),p.yr)});return g}
+const mkLoan=(n,bal,r,m)=>({n,bal,r,left:m,pay:Math.round(pmt(bal,r,m))});
 function startUI(){$('#setup').hidden=true;$('#game').hidden=false;render();save()}
 
 /* ---------- money helpers ---------- */
@@ -279,7 +306,17 @@ const stVal=()=>Object.keys(S.st).reduce((a,k)=>a+S.st[k].q*S.mk.px[k],0);
 const shVal=()=>Object.keys(S.sh).reduce((a,k)=>{const h=S.sh[k];return a+h.col+(h.entry-S.mk.px[k])*h.q},0);
 const fdVal=()=>Object.keys(S.fd).reduce((a,k)=>a+S.fd[k].u*S.mk.nav[k],0);
 const bizVal=b=>b.cost*clamp(b.base/b.base0,0.3,2)*0.8;
-const assets=()=>stVal()+shVal()+fdVal()+S.gold.q*S.mk.gold+S.dep+S.bonds.reduce((a,b)=>a+b.amt,0)+S.props.reduce((a,p)=>a+p.value,0)+S.biz.reduce((a,b)=>a+bizVal(b),0)+S.lent.reduce((a,l)=>a+l.a,0)+S.pvd.bal+(S.car?S.car.value:0);
+const arSum=c=>c.ar.reduce((a,x)=>a+x.amt,0);
+const coLoanBal=c=>c.loans.reduce((a,x)=>a+x.bal,0);
+const coOn=()=>S.co&&!S.co.closed;
+const coVal=()=>coOn()?S.co.cash+arSum(S.co)-S.co.od-coLoanBal(S.co)+S.co.eq:0;
+const coFixedOut=c=>c.staff*c.wage+c.fixed+c.draw+c.mkt+(c.ins?8000:0)+c.loans.reduce((a,x)=>a+x.pay,0)+c.od*0.075/12;
+const coRunway=()=>coOn()?(S.co.cash+Math.max(0,S.co.odLim-S.co.od))/Math.max(1,coFixedOut(S.co)):99;
+const assets=()=>stVal()+shVal()+fdVal()+S.gold.q*S.mk.gold+S.dep+S.bonds.reduce((a,b)=>a+b.amt,0)+S.props.reduce((a,p)=>a+p.value,0)+S.biz.reduce((a,b)=>a+bizVal(b),0)+S.lent.reduce((a,l)=>a+l.a,0)+S.pvd.bal+(S.car?S.car.value:0)+coVal()+S.vent.reduce((a,v)=>a+v.amt,0);
+const liquid=()=>Math.max(0,S.cash)+S.dep+Object.keys(S.fd).filter(k=>!FND[k].tax).reduce((a,k)=>a+S.fd[k].u*S.mk.nav[k],0)+stVal()-mLoan()+S.gold.q*S.mk.gold+S.bonds.reduce((a,b)=>a+b.amt,0);
+const rich=()=>S.role==='heir'||nw()>5e6;
+const burnOf=f=>f.need-f.passive-f.partner+f.mInt+f.sFee;
+const ymTxt=m=>m>=12?Math.floor(m/12)+' ปี '+Math.floor(m%12)+' เดือน':m.toFixed(1)+' เดือน';
 const liab=()=>debtBal()+mLoan();
 const nw=()=>S.cash+assets()-liab();
 const insP=()=>Math.round(2000*(1+Math.max(0,S.age-30)*0.04)/10)*10;
@@ -288,18 +325,18 @@ const freeH=()=>Math.max(0,(S.employed?35:S.self?50:60)-S.biz.reduce((a,b)=>a+b.
 function flows(){
  const f={};
  f.salary=S.employed?S.salary:0;f.ss=S.employed?Math.min(S.salary*0.05,750):0;f.pvd=S.employed?Math.round(S.salary*S.pvd.rate):0;
- f.partner=S.married?Math.round(S.partnerInc*0.5):0;f.side=S.sideM>0?S.sideAmt:0;f.biz=bizCf();
+ f.partner=S.married?Math.round(S.partnerInc*0.5):0;f.side=S.sideM>0?S.sideAmt:0;f.biz=bizCf();f.draw=coOn()?S.co.draw:0;f.lux=Math.round((S.living-S.rentPart)*LV[S.lv].m);
  f.rent=S.props.reduce((a,p)=>a+(p.vacant?0:p.rent),0);
  f.div=Object.keys(S.st).reduce((a,k)=>a+S.st[k].q*S.mk.px[k]*STK[k].div/12,0)*0.9;
  f.int=S.dep*0.015/12*0.85;f.bond=S.bonds.reduce((a,b)=>a+b.amt*b.y/12,0)*0.85;f.pension=S.pension;
  f.living=S.living;f.kids=Math.round(S.kids.reduce((a,k)=>a+kidCost(k),0)*S.infl);f.debt=debtPay();f.pfee=S.props.reduce((a,p)=>a+p.fee,0);f.ins=S.ins?insP():0;
  f.mInt=mLoan()*0.07/12;f.sFee=Object.keys(S.sh).reduce((a,k)=>a+S.sh[k].q*S.mk.px[k]*(0.06+STK[k].div)/12,0);
- f.inc=f.salary+f.partner+f.side+f.biz+f.rent+f.div+f.int+f.bond+f.pension;
- f.exp=f.ss+f.pvd+f.living+f.kids+f.debt+f.pfee+f.ins+f.mInt+f.sFee;f.cf=f.inc-f.exp;
- f.passive=f.biz+f.rent+f.div+f.int+f.bond+f.pension;f.need=f.living+f.kids+f.debt+f.pfee+f.ins;
+ f.inc=f.salary+f.draw+f.partner+f.side+f.biz+f.rent+f.div+f.int+f.bond+f.pension;
+ f.exp=f.ss+f.pvd+f.living+f.lux+f.kids+f.debt+f.pfee+f.ins+f.mInt+f.sFee;f.cf=f.inc-f.exp;
+ f.passive=f.biz+f.rent+f.div+f.int+f.bond+f.pension;f.need=f.living+f.lux+f.kids+f.debt+f.pfee+f.ins;
  return f;
 }
-const dsrInc=()=>(S.employed?S.salary:0)+(S.married?S.partnerInc*0.5:0)+Math.max(0,bizCf())+S.props.reduce((a,p)=>a+p.rent,0)*0.7+S.pension;
+const dsrInc=()=>(S.employed?S.salary:0)+(coOn()?S.co.draw:0)+(S.married?S.partnerInc*0.5:0)+Math.max(0,bizCf())+S.props.reduce((a,p)=>a+p.rent,0)*0.7+S.pension;
 const canBorrow=p=>debtPay()+p<=dsrInc()*0.5;
 function spend(a){if(S.cash<a){toast('เงินสดไม่พอ (มี '+B(S.cash)+')');return false}S.cash-=a;return true}
 const cost=x=>Math.round(x*Dk().k/100)*100;
@@ -321,10 +358,32 @@ function askNum(t,desc,def,cb,more){const ok=f=>()=>{const v=parseFloat($('#numI
  push(M(t,desc+`<input id="numIn" type="number" inputmode="decimal" value="${def}" style="margin-top:10px">`,[...(more||[{l:'ยืนยัน',k:'pri',f:cb}]).map(c=>({l:c.l,k:c.k,f:ok(c.f)})),{l:'ยกเลิก'}]))}
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2400)}
 function after(){if(!S)return;fixCash();S.stress=clamp(S.stress,0,100);S.happy=clamp(S.happy,0,100);checkAch();render();save()}
+function sellFor(need,stage){const items=[];let got=0;const want=()=>need-got;
+ const add=(v,t)=>{S.cash+=v;got+=v;items.push(t+' '+B(v));log(t+' '+B(v))};
+ if(S.dep>0&&want()>0){const v=Math.min(S.dep,want());S.dep-=v;add(v,'ถอนเงินฝากฉุกเฉิน')}
+ const sellFund=id=>{const h=S.fd[id];if(!h||want()<=0)return;const n=S.mk.nav[id],v=Math.min(h.u*n,want()),u=v/n;h.c-=h.c*u/h.u;h.u-=u;if(h.u*n<1)delete S.fd[id];add(v,'ขาย'+FND[id].n)};
+ sellFund('MMF');
+ if(stage<2)return{got,items};
+ ['SET','GLB','USX'].forEach(sellFund);
+ if(S.gold.q&&want()>0){const v=S.gold.q*(S.mk.gold-50);S.gold={q:0,c:0};add(v,'ขายทองทั้งหมด')}
+ for(const id of Object.keys(S.st)){if(want()<=0)break;const h=S.st[id],v=h.q*S.mk.px[id]*0.998-(h.loan||0);if(v<=0)continue;delete S.st[id];add(v,'ขายหุ้น '+id)}
+ S.bonds=S.bonds.filter(b=>{if(want()<=0)return true;add(b.amt*0.95,'ขาย'+b.n+'ก่อนครบกำหนด');return false});
+ if(coOn()&&want()>0&&S.co.cash>50000){const v=Math.min(S.co.cash-50000,want()/0.9);S.co.cash-=v;add(v*0.9,'ดึงปันผลจากบริษัท')}
+ for(const p of [...S.props].sort((a,b)=>(a.own?1:0)-(b.own?1:0))){if(want()<=0)break;const d=S.debts.find(x=>x.pid===p.id),v=p.value*0.85-(d?d.bal:0);if(v<=0)continue;
+  S.props.splice(S.props.indexOf(p),1);if(d)S.debts.splice(S.debts.indexOf(d),1);if(p.own){S.rentPart=Math.round(6000*S.infl);S.living+=S.rentPart}add(v,'ขายทอดตลาด '+p.n)}
+ while(want()>0&&S.biz.length){const b=S.biz.pop();add(bizVal(b)*0.7,'เซ้งกิจการ '+b.n)}
+ if(want()>0&&S.car){const d=S.debts.find(x=>x.n==='สินเชื่อรถยนต์'),v=S.car.value*0.8-(d?d.bal:0);if(v>0){S.living-=S.car.run||2500;S.car=null;if(d)S.debts.splice(S.debts.indexOf(d),1);add(v,'ขายรถ')}}
+ return{got,items}}
 function fixCash(){
  if(S.cash>=0||S.over)return;
- const need=Math.ceil(-S.cash/1000)*1000+5000;let e=S.debts.find(d=>d.emg);const cap=Math.max(300000,dsrInc()*5);
- if(e&&e.bal+need>cap){S.over=true;log('ล้มละลาย');
+ sellFor(-S.cash,1);if(S.cash>=0)return;
+ let need=Math.ceil(-S.cash/1000)*1000+5000,e=S.debts.find(d=>d.emg);const cap=Math.max(300000,dsrInc()*5);
+ if((e?e.bal:0)+need>cap){const r=sellFor(-S.cash+(e?e.bal:0),2);
+  if(e&&S.cash>0){const v=Math.min(S.cash,e.bal);S.cash-=v;e.bal-=v;if(e.bal<1)S.debts.splice(S.debts.indexOf(e),1)}
+  if(r.items.length)push(M('เงินหมด ต้องขายทรัพย์สิน','วงเงินกดเงินสดเต็มแล้ว ต้องขายทรัพย์สินแบบรีบขาย (ได้ราคาต่ำกว่าตลาด)<br>'+r.items.map(t=>'<div class="lesson">'+esc(t)+'</div>').join('')));
+  if(S.cash>=0){S.stress+=15;return}
+  e=S.debts.find(d=>d.emg);need=Math.ceil(-S.cash/1000)*1000+5000}
+ if((e?e.bal:0)+need>cap){S.over=true;log('ล้มละลาย');
   push(M('ล้มละลาย','หนี้บัตรกดเงินสดเกินวงเงิน ธนาคารไม่ให้กู้เพิ่ม<br><br>ชีวิตของ '+esc(S.name)+' จบที่อายุ '+S.age+' ปี ความมั่งคั่งสุทธิ '+B(nw()),G.players.length>1?[{l:'ตกลง',k:'pri',f:()=>{G.sw=true}}]:[{l:'บันทึกรูปสรุป',f:()=>{shareImg();return false}},{l:'เริ่มเกมใหม่',k:'pri',f:restart}]));return}
  if(e){e.bal+=need;e.left=36;e.pay=Math.round(pmt(e.bal,0.25,36))}else addDebt('บัตรกดเงินสด (ฉุกเฉิน)',need,0.25,36,{emg:1});
  S.cash+=need;S.stress+=8;S.flags.everEmg=true;log('เงินไม่พอ ต้องกดเงินสด '+B(need)+' ดอกเบี้ย 25%');toast('เงินสดติดลบ! กดเงินสดฉุกเฉิน '+B(need));
@@ -342,7 +401,7 @@ function month(){
  FUNDS.forEach(f=>{const n=S.mk.nav[f.id];S.mk.navPrev[f.id]=n;S.mk.nav[f.id]=n*Math.exp(f.d+R.d*f.b*0.8+f.v*(f.b?R.v:1)*gauss())});
  S.mk.goldPrev=S.mk.gold;S.mk.gold=Math.round(S.mk.gold*Math.exp(0.004+(S.eco==='rec'?0.01:S.eco==='crisis'?0.02:0)+0.035*gauss())/50)*50;
  S.pvd.bal*=Math.exp(0.004+R.d*0.5+0.02*gauss());
- S.props.forEach(p=>{p.value*=1+(p.land?0.004:0)+(S.eco==='rec'?-0.003:S.eco==='crisis'?-0.008:S.eco==='boom'?0.005:0.002);p.vacant=!p.land&&!p.own&&Math.random()<(S.eco==='normal'||S.eco==='boom'?0.07:0.15)});
+ S.props.forEach(p=>{if(p.land)p.held=(p.held||0)+1;p.value*=1+(p.land?0.004:0)+(S.eco==='rec'?-0.003:S.eco==='crisis'?-0.008:S.eco==='boom'?0.005:0.002);p.vacant=!p.land&&!p.own&&Math.random()<(S.eco==='normal'||S.eco==='boom'?0.07:0.15)});
  if(S.car)S.car.value*=0.99;
  S.biz.forEach(b=>{b.cf=Math.round(b.base*(1+R.bz+b.vol*gauss()))});
  for(const id in S.st){const h=S.st[id];if(!h.loan)continue;const v=h.q*S.mk.px[id];if(v-h.loan<0.35*v){const got=v*0.9983-h.loan;S.cash+=got;delete S.st[id];S.stress+=12;log('Margin call '+id+' โดนบังคับขาย');push(M('Margin Call!',`หุ้น ${id} ราคาร่วงจนหลักประกันไม่พอ โบรกเกอร์บังคับขายทั้งหมด ได้คืน ${B(got)}`))}}
@@ -352,8 +411,14 @@ function month(){
  if(S.employed&&!S.self&&Math.random()<R.job*Dk().job){S.employed=false;S.unemp=ri(2,6)+(S.eco==='crisis'?4:0);const sev=S.salary*3;S.cash+=sev;S.stress+=20;
   log('ถูกเลิกจ้าง ได้ค่าชดเชย '+B(sev));push(M('บริษัทปลดพนักงาน','คุณถูกเลิกจ้าง ได้ค่าชดเชย '+B(sev)+'<br>จะว่างงานประมาณ '+S.unemp+' เดือน'))}
  else if(!S.employed&&!S.self&&!S.retired&&S.unemp>0){if(--S.unemp===0){S.salary=Math.round(S.salary*rnd(0.9,1.1)/100)*100;S.employed=true;S.stress-=10;log('ได้งานใหม่ '+B(S.salary));push(M('ได้งานใหม่แล้ว','เงินเดือน '+B(S.salary)))}}
+ coMonth();
+ S.vent=S.vent.filter(v=>{
+  if(v.type==='ponzi'){if(--v.m>0){const p=Math.round(v.amt*0.05);S.cash+=p;v.paid+=p;return true}
+   S.yr.scam+=Math.max(0,v.amt-v.paid);S.stress+=20;log(v.n+' ปิดหนี');push(M(v.n+' ปิดหนี!',`เว็บปิดตัว ติดต่อไม่ได้ เงินต้น ${B(v.amt)} หายหมด ได้ “ผลตอบแทน” คืนมาแค่ ${B(v.paid)} ซึ่งก็คือเงินของสมาชิกใหม่ที่เอามาจ่ายคนเก่า`));return false}
+  if(--v.m>0)return true;const r=Math.random(),back=Math.round(r<0.1?v.amt*8:r<0.35?v.amt*1.5:0);S.cash+=back;if(!back)S.stress+=8;else S.happy+=back>v.amt*2?15:5;log(v.n+' ได้คืน '+B(back));
+  push(M('ผลการลงทุน: '+v.n,back?(back>v.amt*2?'สำเร็จมาก! บริษัทถูกซื้อกิจการ ได้คืน ':'ขายหุ้นคืนได้ ')+B(back)+' จากเงินลงทุน '+B(v.amt):'สตาร์ทอัพปิดตัว เงินลงทุน '+B(v.amt)+' หายหมด (สตาร์ทอัพส่วนใหญ่ไปไม่รอด)'));return false});
  const f=flows();S.cash+=f.cf;
- const y=S.yr;y.sal+=f.salary;y.ss+=f.ss;y.pvd+=f.pvd;y.rent+=f.rent;y.biz+=Math.max(0,f.biz)+f.side;y.ins+=f.ins;
+ const y=S.yr;y.sal+=f.salary+f.draw;y.cfSum+=f.cf;y.ss+=f.ss;y.pvd+=f.pvd;y.rent+=f.rent;y.biz+=Math.max(0,f.biz)+f.side;y.ins+=f.ins;
  if(S.employed){S.ssM++;S.ssBase=Math.min(S.salary,15000);S.pvd.bal+=f.pvd+Math.min(f.pvd,S.salary*0.05)}
  if(S.sideM>0)S.sideM--;
  if(S.dating)S.dateM++;
@@ -363,27 +428,82 @@ function month(){
   if(d.bal<=1||d.left<=0){S.cash-=Math.min(0,d.bal)+Math.max(0,d.bal);log('ปลดหนี้ '+d.n+' หมดแล้ว');return false}return true});
  S.lent=S.lent.filter(l=>{if(--l.m>0)return true;if(Math.random()<0.4){S.cash+=l.a;S.happy+=5;log('เพื่อนคืนเงิน '+B(l.a))}else{S.happy-=8;y.scam+=l.a;log('เพื่อนเงียบหาย เงิน '+B(l.a)+' สูญ')}return false});
  if(--S.ecoM<=0){const o=S.eco,r=Math.random();S.eco=o==='crisis'?'rec':o==='normal'?(r<0.2?'boom':r<0.35?'rec':'normal'):'normal';S.ecoM=S.eco==='normal'?ri(10,24):ri(6,14);if(S.eco!==o)log('เศรษฐกิจเปลี่ยนเป็น '+REG[S.eco].n)}
- S.stress+=(f.cf<0?4:-2)+(freeH()<10?3:0)+(debtPay()>dsrInc()*0.5?2:0)+(S.happy<20?3:0);
- S.happy+=S.stress>70?-2:(60-S.happy)*0.05;S.stress=clamp(S.stress,0,100);S.happy=clamp(S.happy,0,100);
+ {const rm=f.cf<0?liquid()/(-f.cf):99;S.stress+=f.cf>=0?-2:rm>60?-1:rm>24?1:4}
+ S.stress+=(freeH()<10?3:0)+(debtPay()>dsrInc()*0.5?2:0)+(S.happy<20?3:0);
+ S.happy+=S.stress>70?-2:(LV[S.lv].h-S.happy)*0.05;
+ {const bn=burnOf(f),lq=liquid();if(!S.employed&&bn>0&&lq/bn<24&&!S.flags.rwWarn){S.flags.rwWarn=true;push(M('เงินออมใกล้หมด',`ตอนนี้ดึงเงินออมมาใช้เดือนละ ${B(bn)} เงินที่ใช้ได้ทันที ${B(lq)} พอใช้อีกแค่ ${ymTxt(lq/bn)}<br><br>ทางรอด: ลดระดับการใช้ชีวิต · หางานทำ · ขายทรัพย์สินที่ไม่สร้างรายได้ · เปลี่ยนทุนให้เป็นรายได้ประจำ`))}else if(bn<=0||lq/bn>36)S.flags.rwWarn=false}S.stress=clamp(S.stress,0,100);S.happy=clamp(S.happy,0,100);
  const ageF=1+Math.max(0,S.age-35)*0.04;
  if(S.stress>=85&&Math.random()<0.1*ageF){const c=cost(ri(20,60)*1000*ageF),pay=S.ins?c*0.1:c;S.cash-=pay;S.stress-=15;y.medOut+=S.ins?0:c;log('ป่วยจากความเครียด จ่าย '+B(pay));
   push(M('ร่างกายประท้วง','ความเครียดสะสมจนป่วย ค่ารักษา '+B(c)+(S.ins?' ประกันจ่าย 90%':'')+' คุณจ่าย '+B(pay)))}
  fixCash();S.hist.push(nw());if(S.hist.length>720)S.hist.shift();
 }
+/* ---------- company (SME) ---------- */
+function coMonth(){if(!coOn())return;const c=S.co,R=REG[S.eco];
+ const dem=Math.max(0,c.base*Math.pow(c.p,-2)*(1+R.bz)*(1+0.12*gauss())*(1+0.4*(1-Math.exp(-c.mkt/50000))));
+ const cap=c.staff*c.cpp,u=Math.min(dem,cap),rev=u*c.p,cogs=u*(1-c.gm),pay=c.staff*c.wage,ins=c.ins?8000:0,odi=c.od*0.075/12;
+ let li=0,lp=0;c.loans=c.loans.filter(l=>{const i=l.bal*l.r/12;li+=i;lp+=l.pay;l.bal-=l.pay-i;l.left--;return l.bal>1&&l.left>0});
+ c.ar.forEach(a=>a.m--);const due=c.ar.filter(a=>a.m<=0).reduce((a,x)=>a+x.amt,0);c.ar=c.ar.filter(a=>a.m>0);c.ar.push({amt:rev*0.6,m:c.credit});
+ c.cash+=rev*0.4+due-cogs-pay-c.fixed-c.draw-c.mkt-ins-odi-lp;
+ const dep=c.eq*0.005;c.eq-=dep;
+ const profit=rev-cogs-pay-c.fixed-c.draw-c.mkt-ins-odi-li-dep;c.yp+=profit;
+ c.last={rev,dem:dem*c.p,cap:cap*c.p,util:cap?u/cap:0,cogs,pay,fix:c.fixed+c.draw+c.mkt+ins,fin:odi+li,dep,profit};
+ coCover();
+}
+function coCover(){if(!coOn())return;const c=S.co;
+ if(c.cash<0){const use=Math.min(-c.cash,Math.max(0,c.odLim-c.od));c.od+=use;c.cash+=use}
+ else if(c.od>0&&c.cash>150000){const r=Math.min(c.od,c.cash-150000);c.od-=r;c.cash-=r}
+ if(c.cash<0){const inj=Math.min(Math.max(0,S.cash-20000),-c.cash);
+  if(inj>0){S.cash-=inj;c.cash+=inj;S.stress+=10;log('เอาเงินส่วนตัวเติมบริษัท '+B(inj));push(M('เงินบริษัทไม่พอจ่าย',`OD เต็มวงเงินแล้ว ต้องดึงเงินส่วนตัว ${B(inj)} มาจ่ายเงินเดือนและเจ้าหนี้<br><br>ทางรอด: ${TIPS_SME}`))}
+  if(c.cash<-1){closeCo();return}}
+ const rw=coRunway();if(rw<2&&!c.warned){c.warned=true;push(M('เงินบริษัทใกล้หมด',`เงินสด + วงเงิน OD ที่เหลือ จ่ายรายจ่ายคงที่ได้อีกแค่ ${rw.toFixed(1)} เดือน<br><br>ทางรอด: ${TIPS_SME}`))}if(rw>4)c.warned=false;
+}
+function closeCo(){const c=S.co,sev=c.staff*c.wage*4,rec=arSum(c)*0.5+c.eq*0.3,owe=c.od+coLoanBal(c)+sev-c.cash-rec;
+ c.closed=true;S.self=S.biz.length>0;S.employed=false;S.salary=35000;S.unemp=S.self?0:ri(3,8);S.job='อดีตเจ้าของกิจการ';S.stress+=30;S.happy-=20;
+ if(owe>0)addDebt('หนี้ค้ำประกันบริษัท (ปิดกิจการ)',Math.round(owe),0.08,120);else S.cash+=-owe;
+ log(c.n+' ปิดกิจการ');push(M(c.n+' ปิดกิจการ',`เงินไม่พอจ่ายเงินเดือน เจ้าหนี้ และ OD บริษัทต้องปิดตัว<br>ขายลูกหนี้และทรัพย์สินได้ ${B(rec)} จ่ายค่าชดเชยพนักงาน ${B(sev)}<br>${owe>0?'คุณค้ำประกันส่วนตัวไว้ หนี้ที่เหลือ '+B(owe)+' กลายเป็นหนี้ของคุณ ผ่อน 10 ปี ดอกเบี้ย 8%':'เหลือเงินคืน '+B(-owe)}<br><br>ต่อจากนี้ต้องหางานทำ`))}
+function coEvent(){const c=S.co,R=S.eco;
+ const ev=[
+ [1,()=>{const a=Math.round(c.base*rnd(1.2,2)/10000)*10000,cg=Math.round(a*(1-c.gm)*1.1);return M('ออร์เดอร์ใหญ่จากห้างสรรพสินค้า',`ยอดสั่ง ${B(a)} ต้องจ่ายค่าวัตถุดิบและโอที ${B(cg)} ก่อน ห้างจ่ายเงินหลังส่งของ 4 เดือน<br>กำไรประมาณ ${B(a-cg)} แต่เงินจะจมระหว่างรอ · อยู่ได้แม้ไม่มียอดขายตอนนี้ ${coRunway().toFixed(1)} เดือน`,[{l:'รับออร์เดอร์',k:'pri',f:()=>{c.cash-=cg;c.ar.push({amt:a,m:4});c.yp+=a-cg;coCover();log('รับออร์เดอร์ใหญ่ '+B(a))}},{l:'ไม่รับ'}])}],
+ [c.ar.length?0.8:0,()=>{const big=c.ar.reduce((m,x)=>x.amt>m.amt?x:m,c.ar[0]),loss=Math.round(big.amt*rnd(0.3,0.7));big.amt-=loss;c.yp-=loss;S.yr.badAR+=loss;S.stress+=10;return M('ลูกค้าเบี้ยวหนี้','ลูกค้ารายใหญ่มีปัญหาการเงิน จ่ายไม่ครบ เป็นหนี้สูญ '+B(loss))}],
+ [1,()=>M('ช่างฝีมือดีจะลาออก','คู่แข่งเสนอเงินเดือนสูงกว่า ถ้าไม่ขึ้นค่าจ้าง เขาจะไป และกำลังผลิตจะลดลง',[{l:'ขึ้นค่าจ้างทั้งทีม 4%',k:'pri',f:()=>{c.wage=Math.round(c.wage*1.04)}},{l:'ปล่อยไป',f:()=>{if(c.staff>1)c.staff--;S.stress+=4}}])],
+ [0.6,()=>{c.wage=Math.round(c.wage*1.05);return M('ค่าแรงขั้นต่ำปรับขึ้น','ค่าจ้างพนักงานเพิ่ม 5% เป็นเฉลี่ย '+B(c.wage)+'/คน')}],
+ [0.8,()=>M('วัตถุดิบขึ้นราคา','ต้นทุนสินค้าเพิ่ม กำไรขั้นต้นลด 3%',[{l:'ขึ้นราคาสินค้า 3% (ลูกค้าบางส่วนหาย)',f:()=>{c.gm-=0.03;c.p*=1.03}},{l:'ยอมกำไรลด',k:'pri',f:()=>{c.gm-=0.03}}])],
+ [0.8,()=>{c.base*=1.08;return M('ได้ลูกค้าประจำรายใหม่','ความต้องการสินค้าเพิ่มขึ้น 8% ดูว่ากำลังผลิตพอไหมในแท็บธุรกิจ')}],
+ [0.8,()=>M('คู่แข่งตัดราคา','คู่แข่งรายใหม่ขายถูกกว่า 10%',[{l:'ลดราคาสู้ 5%',f:()=>{c.p*=0.95;c.base*=0.97}},{l:'ไม่ลด เน้นคุณภาพ',k:'pri',f:()=>{c.base*=0.9}}])],
+ [R==='rec'||R==='crisis'?1.5:0,()=>{c.odLim=Math.round(c.odLim*0.6);let pay=0;if(c.od>c.odLim){pay=c.od-c.odLim;c.od=c.odLim;c.cash-=pay}const m=M('ธนาคารลดวงเงิน OD','เศรษฐกิจไม่ดี ธนาคารลดวงเงินเหลือ '+B(c.odLim)+(pay?' ต้องคืนส่วนเกินทันที '+B(pay):''));coCover();return m}],
+ [0.4,()=>{const x=cost(ri(5,20)*10000);c.cash-=x;c.yp-=x;const m=M('สรรพากรตรวจภาษีย้อนหลัง','เอกสารค่าใช้จ่ายไม่ครบ ต้องจ่ายภาษีและเบี้ยปรับ '+B(x));coCover();return m}],
+ [0.4,()=>{const l=cost(ri(3,10)*100000),x=c.ins?Math.round(l*0.2):l;c.cash-=x;c.yp-=x;const m=M('ไฟไหม้โกดัง','ความเสียหาย '+B(l)+(c.ins?' ประกันธุรกิจจ่าย 80% บริษัทจ่ายเอง '+B(x):' ไม่มีประกันธุรกิจ บริษัทรับเองทั้งหมด'));coCover();return m}],
+ [0.7,()=>{const a=1500000;return M('โอกาสซื้อเครื่องจักรใหม่',`ลงทุน ${B(a)} กำลังผลิตต่อคนเพิ่ม 25% และต้นทุนสินค้าลด 2%`,[{l:'กู้ธนาคาร 6.5% 5 ปี',k:'pri',f:()=>{if(S.eco==='crisis'){toast('ธนาคารไม่ปล่อยกู้ช่วงวิกฤต');return false}c.loans.push(mkLoan('เงินกู้เครื่องจักร',a,0.065,60));c.eq+=a;c.cpp*=1.25;c.gm+=0.02;log('กู้ซื้อเครื่องจักรใหม่')}},{l:'ซื้อด้วยเงินบริษัท',f:()=>{if(c.cash<a){toast('เงินบริษัทไม่พอ');return false}c.cash-=a;c.eq+=a;c.cpp*=1.25;c.gm+=0.02;log('ซื้อเครื่องจักรใหม่')}},{l:'ยังไม่ลงทุน'}])}]];
+ const t=ev.reduce((a,e)=>a+e[0],0);let x=Math.random()*t,i=0;while(i<ev.length-1&&x>ev[i][0]){x-=ev[i][0];i++}while(!ev[i][0])i--;push(ev[i][1]())}
 function thaiTax(net){const br=[[150000,0],[300000,.05],[500000,.1],[750000,.15],[1000000,.2],[2000000,.25],[5000000,.3],[Infinity,.35]];let t=0,prev=0;for(const[l,r]of br){if(net>prev)t+=(Math.min(net,l)-prev)*r;prev=l}return t}
 function taxCalc(y,extra=0){
  const emp=y.sal+y.bonus,gross=emp+y.rent+y.biz;
  const kd=S.kids.filter(k=>k.age<=20).reduce((a,k,i)=>a+(i?60000:30000),0);
  const ret=Math.min(Math.min(y.pvd,emp*0.15)+Math.min(y.taxFund,gross*0.3),500000),esg=Math.min(y.esg,gross*0.3,300000);
  const ded=60000+kd+Math.min(y.ss,9000)+Math.min(y.ins,25000)+ret+esg+Math.min(y.mint,100000)+extra;
- const net=Math.max(0,emp-Math.min(emp*0.5,100000)+y.rent*0.7+y.biz*0.4-ded);
- return{gross,ded,net,tax:Math.round(thaiTax(net)),ret,esg};
+ let net=Math.max(0,emp-Math.min(emp*0.5,100000)+y.rent*0.7+y.biz*0.4-ded);const don=Math.min(y.don||0,net*0.1);net-=don;
+ return{gross,ded:ded+don,net,tax:Math.round(thaiTax(net)),ret,esg};
 }
 function yearEnd(){
  const y=S.yr,R=S.eco,f0=flows();
  const bonus=S.employed?Math.round(S.salary*(R==='boom'?2:R==='rec'?0.3:R==='crisis'?0:1)*rnd(0.7,1.2)/100)*100:0;S.cash+=bonus;y.bonus=bonus;
  const tc=taxCalc(y);S.cash-=tc.tax;S.lastTax=tc.tax;
  const L=[];
+ let lt=0,vac=0;S.props.forEach(p=>{if(p.own)return;const ap=p.value*0.7,r=p.land?(p.farm?0:Math.min(0.03,0.003*(1+Math.floor((p.held||0)/36)))):0.003;lt+=ap*r;if(p.land&&!p.farm)vac+=ap*r});lt=Math.round(lt);S.cash-=lt;
+ if(vac>0)L.push(['bad',`ที่ดินรกร้างเสียภาษี ${B(vac)} อัตราจะเพิ่ม 0.3% ทุก 3 ปี ถ้าทำเกษตรจะได้ยกเว้น (แท็บลงทุน)`]);
+ let coRows='';
+ if(coOn()){const c=S.co,p=c.yp,t=Math.round(p<=300000?0:p<=3e6?(p-300000)*0.15:405000+(p-3e6)*0.2);c.cash-=t;c.lastTax=t;c.lastYP=p;c.yp=0;
+  const rw=coRunway(),ar=arSum(c),lr=c.last?c.last.rev:c.base;
+  coRows=`<div class="row"><span>กำไรบริษัททั้งปี</span><b class="num">${sg(p)}</b></div><div class="row"><span>ภาษีนิติบุคคล (SME)</span><b class="num down">${B(t)}</b></div>`;
+  if(p<0)L.push(['bad',`บริษัทขาดทุนทั้งปี ${B(-p)} ลองขึ้นราคา ลดต้นทุนคงที่ หรือลดเงินเดือนตัวเอง`]);else L.push(['good',`บริษัทกำไร ${B(p)} เสียภาษีนิติบุคคล ${B(t)} (SME ยกเว้นกำไร 300,000 แรก)`]);
+  if(rw<3)L.push(['bad',`เงินสด+OD ของบริษัทจ่ายรายจ่ายคงที่ได้แค่ ${rw.toFixed(1)} เดือน ควรมีอย่างน้อย 3 เดือน`]);
+  if(c.od>c.odLim*0.7)L.push(['bad',`ใช้ OD ไป ${Math.round(c.od/c.odLim*100)}% ของวงเงิน ดอกเบี้ย 7.5% เดินทุกเดือน ถ้าธนาคารลดวงเงินจะลำบาก`]);
+  if(ar>lr*2.5)L.push(['bad',`ลูกหนี้การค้าค้าง ${B(ar)} เกินยอดขาย 2.5 เดือน เงินจมอยู่กับลูกค้า`]);
+  if(y.badAR>0)L.push(['bad',`ลูกค้าเบี้ยวหนี้ไป ${B(y.badAR)} อย่าพึ่งลูกค้ารายใหญ่รายเดียว`]);
+  if(c.last&&c.last.util>0.97)L.push(['bad','กำลังผลิตเต็ม ขายไม่ทันความต้องการ ลองจ้างคนเพิ่ม']);else if(c.last&&c.last.util<0.7)L.push(['bad',`ใช้กำลังผลิตแค่ ${Math.round(c.last.util*100)}% คนล้นงาน ต้นทุนค่าจ้างสูงเกินยอดขาย`]);
+  c.fixed=Math.round(c.fixed*1.025);c.base*=1.025;c.wage=Math.round(c.wage*1.02);coCover()}
+ if(y.cfSum<0&&y.liq0>0){const w=-y.cfSum/y.liq0;L.push([w>0.04?'bad':'good',`ปีนี้ดึงเงินออมมาใช้ ${B(-y.cfSum)} = ${(w*100).toFixed(1)}% ของเงินที่ใช้ได้ ${w>0.04?'เกินกฎ 4% ถ้าเป็นแบบนี้ต่อเนื่อง เงินมีโอกาสหมดก่อนแก่':'ไม่เกินกฎ 4% ยังปลอดภัย'}`])}
+ if(y.don>0)L.push(['good',`บริจาค ${B(y.don)} ได้ลดหย่อนภาษีด้วย`]);
  if(y.badInt>500){L.push(['bad',`จ่ายดอกเบี้ยหนี้แพง (บัตร/กดเงินสด/สินเชื่อส่วนบุคคล/วงเงินดอกสูง) ไป ${B(y.badInt)} ถ้าปิดหนี้พวกนี้ก่อนจะเก็บเงินก้อนนี้ไว้ได้`]);S.life.badInt+=y.badInt}
  if(y.scam>0){L.push(['bad',`เสียเงินจากการโดนหลอก แชร์ล่ม หรือให้ยืมไม่ได้คืน ${B(y.scam)}`]);S.life.scam+=y.scam}
  if(y.medOut>0)L.push(['bad',`จ่ายค่ารักษาเองทั้งหมด ${B(y.medOut)} ถ้ามีประกันสุขภาพจะจ่ายเองแค่ ${B(y.medOut*0.1)} (เบี้ยทั้งปีราว ${B(insP()*12)})`]);
@@ -408,10 +528,11 @@ function yearEnd(){
  <div class="row"><span>ค่าลดหย่อนรวม</span><b class="num">${B(tc.ded)}</b></div>
  <div class="row"><span>เงินได้สุทธิ</span><b class="num">${B(tc.net)}</b></div>
  <div class="row"><span>ภาษีที่ยื่น ภ.ง.ด.</span><b class="num down">${B(tc.tax)}</b></div>
+ ${lt?`<div class="row"><span>ภาษีที่ดินและสิ่งปลูกสร้าง</span><b class="num down">${B(lt)}</b></div>`:''}${coRows}
  <div class="row"><span>ความมั่งคั่งสุทธิเปลี่ยนไป</span><b class="num">${sg(nw()-nw0)}</b></div>
  <h4 style="margin:12px 0 4px">บทเรียนปีนี้</h4>${L.length?L.map(l=>`<div class="lesson ${l[0]==='good'?'good':''}">${l[1]}</div>`).join(''):'<p class="note">ปีนี้ไม่มีอะไรน่าห่วง</p>'}
  <p class="note">ปีใหม่: ${S.employed?'ขึ้นเงินเดือน '+(raise*100).toFixed(1)+'% · ':''}ค่าครองชีพ +2.5% · MRR ${(S.mrr*100).toFixed(2)}% · อายุ ${S.age} ปี</p>`));
- S.yr=newYr();
+ S.yr=newYr();S.yr.liq0=liquid();
  S.kids.forEach(k=>{k.age++;
   if(k.age===3)push(M(k.n+' อายุ 3 ขวบ ถึงวัยเข้าโรงเรียน','เลือกโรงเรียน (ค่าเทอมจ่ายทุกเดือน พ.ค. ไปจนจบ ม.6)',[{l:'โรงเรียนรัฐ ~6,000/ปี',k:'pri',f:()=>{k.school='gov'}},{l:'โรงเรียนเอกชน ~80,000/ปี',f:()=>{k.school='private';S.happy+=5}}]));
   if(k.age===18)push(M(k.n+' จบ ม.6 แล้ว','เรียนต่อมหาวิทยาลัยที่ไหน?',[{l:'มหาวิทยาลัยรัฐ',k:'pri',f:()=>{k.uni='gov'}},{l:'มหาวิทยาลัยเอกชน',f:()=>{k.uni='private'}},{l:'ทำงานเลย',f:()=>{k.uni='work';S.happy-=3}}]));
@@ -449,11 +570,19 @@ const LIFE=[
  {w:()=>S.married&&S.age<=44&&S.kids.length<3&&S.months-S.lastKid>24?1.2:0,f:()=>M('วางแผนมีลูกไหม?',`ค่าคลอด ~${B(cost(60000))} ค่าเลี้ยงดู 5,000–7,000/เดือน ค่าเทอมแล้วแต่โรงเรียน ลดหย่อนภาษีได้คนละ 30,000–60,000 ทุกคนในบ้านจะมีเวลาว่างน้อยลง`,[{l:'พร้อมแล้ว',k:'pri',f:()=>{const c=cost(60000);S.cash-=c;const n=pick(['น้องข้าวปั้น','น้องมะลิ','น้องภูผา','น้องใบเตย','น้องต้นกล้า','น้องขิม']);S.kids.push({n,age:0});S.lastKid=S.months;S.happy+=20;S.stress+=8;log('ต้อนรับ '+n);push(M('ยินดีด้วย!',`${n} เกิดแล้ว ค่าคลอด ${B(c)}`))}},{l:'ยังก่อน',f:()=>{S.lastKid=S.months-12}}])},
  {w:()=>S.age>=50&&!S.chronic?0.5:0,f:()=>{S.chronic=true;const m=S.ins?800:3000;S.living+=m;S.stress+=10;return M('ตรวจพบโรคเรื้อรัง','หมอให้กินยาต่อเนื่อง ค่ายาและพบแพทย์ '+B(m)+'/เดือน'+(S.ins?' (ประกันช่วยจ่ายส่วนใหญ่)':''))}},
  {w:()=>!S.car&&S.age>=24?0.6:0,f:()=>{const p=ri(65,95)*10000,down=Math.round(p*0.15),loan=p-down,pay=Math.round(pmt(loan,0.047,60));
-  return M('อยากได้รถยนต์',`รถเก๋งใหม่ ${B(p)} ดาวน์ 15% ${B(down)} ผ่อน 5 ปี ${B(pay)}/เดือน + ค่าน้ำมัน/ประกัน ~2,500/เดือน ราคารถตกปีละ ~12%`,[{l:'ออกรถ',f:()=>{if(!canBorrow(pay)){toast('ไฟแนนซ์ไม่อนุมัติ');return false}if(!spend(down))return false;S.car={n:'รถเก๋ง',value:p};S.living+=2500;S.happy+=12;addDebt('สินเชื่อรถยนต์',loan,0.047,60);log('ออกรถใหม่')}},{l:'ใช้รถสาธารณะต่อ',k:'pri'}])}},
+  return M('อยากได้รถยนต์',`รถเก๋งใหม่ ${B(p)} ดาวน์ 15% ${B(down)} ผ่อน 5 ปี ${B(pay)}/เดือน + ค่าน้ำมัน/ประกัน ~2,500/เดือน ราคารถตกปีละ ~12%`,[{l:'ออกรถ',f:()=>{if(!canBorrow(pay)){toast('ไฟแนนซ์ไม่อนุมัติ');return false}if(!spend(down))return false;S.car={n:'รถเก๋ง',value:p,run:2500};S.living+=2500;S.happy+=12;addDebt('สินเชื่อรถยนต์',loan,0.047,60);log('ออกรถใหม่')}},{l:'ใช้รถสาธารณะต่อ',k:'pri'}])}},
  {w:()=>S.kids.length?1:0,f:()=>{const k=pick(S.kids),r=Math.random();
   if(r<0.4){const c=cost(ri(5,25)*1000);S.cash-=c;S.stress+=6;return M(k.n+' ไม่สบาย','ลูกเข้าโรงพยาบาล ค่ารักษา '+B(c)+' (ประกันสุขภาพของคุณไม่คุ้มครองลูก)')}
   if(r<0.75){const c=ri(3,15)*1000;funSpend(c);S.happy+=4;return M('กิจกรรมของ'+k.n,'ค่าทัศนศึกษา เรียนพิเศษ และอุปกรณ์ '+B(c))}
   const g=ri(1,3)*10000;S.cash+=g;S.happy+=10;return M(k.n+' ได้ทุนการศึกษา','ได้เงินทุน '+B(g)+' ภูมิใจมาก')}},
+ {w:()=>rich()?1:0,f:()=>{const a=ri(5,20)*100000;return M('เพื่อนชวนลงทุนสตาร์ทอัพ',`เพื่อนสมัยเรียนเปิดสตาร์ทอัพ ขอให้ลงทุน ${B(a)} รู้ผลใน 2 ปี<br>สตาร์ทอัพส่วนใหญ่ล้ม แต่ถ้าสำเร็จอาจได้หลายเท่า`,[{l:'ลงทุน',f:()=>{if(!spend(a))return false;S.vent.push({n:'สตาร์ทอัพของเพื่อน',amt:a,m:24,type:'vc'});log('ลงทุนสตาร์ทอัพ '+B(a))}},{l:'ปฏิเสธ',k:'pri'}])}},
+ {w:()=>rich()?0.8:0.2,f:()=>{const a=Math.max(20000,Math.min(2000000,Math.round(Math.max(0,S.cash)*0.3/10000)*10000));return M('ชวนลงทุนเทรด Forex การันตี 5%/เดือน',`คนรู้จักโชว์สลิปกำไรทุกเดือน “ระบบ AI เทรดให้ ไม่มีขาดทุน ถอนได้ตลอด” ชวนลง ${B(a)}`,[{l:'ลงเงิน',f:()=>{if(!spend(a))return false;S.vent.push({n:'กองทุน Forex การันตี',amt:a,m:ri(3,8),paid:0,type:'ponzi'});log('ลงเงิน Forex การันตี '+B(a))}},{l:'ไม่เอา',k:'pri'}])}},
+ {w:()=>rich()?0.8:0,f:()=>{const a=ri(3,8)*100000;return M('ญาติขอยืมเงินก้อนใหญ่',`ญาติขอยืม ${B(a)} ไปหมุนธุรกิจ สัญญาว่าจะคืนใน 1 ปี`,[{l:'ให้ยืม',f:()=>{if(!spend(a))return false;S.lent.push({a,m:12});log('ให้ญาติยืม '+B(a))}},{l:'ปฏิเสธ',f:()=>{S.happy-=10;S.stress+=6}}])}},
+ {w:()=>rich()&&!(S.car&&S.car.run>=12000)?0.7:0,f:()=>{const p=4500000,down=p*0.25,loan=p-down,pay=Math.round(pmt(loan,0.05,60));
+  const buy=()=>{if(S.car){S.cash+=Math.round(S.car.value*0.9);S.living-=S.car.run||2500;const d=S.debts.find(x=>x.n==='สินเชื่อรถยนต์');if(d){S.cash-=d.bal;S.debts.splice(S.debts.indexOf(d),1)}}S.car={n:'รถสปอร์ต',value:p,run:12000};S.living+=12000;S.happy+=15;log('ถอยรถสปอร์ต')};
+  return M('รถสปอร์ตในฝัน',`ราคา ${B(p)} ดาวน์ 25% ผ่อน 5 ปี ${B(pay)}/เดือน ค่าดูแล/ประกัน ~12,000/เดือน มูลค่าลดลงทุกเดือน`,[{l:'ซื้อเงินสด',f:()=>{if(!spend(p))return false;buy()}},{l:'ดาวน์แล้วผ่อน',f:()=>{if(!canBorrow(pay)){toast('ไฟแนนซ์ไม่อนุมัติ: รายได้ไม่พอผ่อน');return false}if(!spend(down))return false;buy();addDebt('สินเชื่อรถยนต์',loan,0.05,60)}},{l:'ไม่ซื้อ',k:'pri',f:()=>{S.happy-=2}}])}},
+ {w:()=>rich()?0.6:0.3,f:()=>{const a=rich()?ri(5,20)*10000:ri(1,5)*1000;return M('มูลนิธิขอรับบริจาค',`ช่วยสร้างโรงเรียนในพื้นที่ห่างไกล ${B(a)} ลดหย่อนภาษีได้ไม่เกิน 10% ของเงินได้สุทธิ`,[{l:'บริจาค',k:'pri',f:()=>{if(!spend(a))return false;S.yr.don+=a;S.happy+=8}},{l:'ไว้โอกาสหน้า'}])}},
+ {w:()=>S.role==='heir'&&!S.employed?0.6:0,f:()=>M('ครอบครัวกดดัน','ญาติผู้ใหญ่ถามว่า “จะใช้เงินมรดกไปวันๆ หรือจะทำอะไรเป็นชิ้นเป็นอัน”',[{l:'ไปหางานทำ',k:'pri',f:()=>{S.stress+=5;if(Math.random()<0.7){S.employed=true;S.salary=Math.round(S.salary*rnd(0.9,1.2)/100)*100;S.ssBase=Math.min(S.salary,15000);S.pvd.rate=0.05;S.job='พนักงานบริษัท';log('เริ่มทำงาน เงินเดือน '+B(S.salary));push(M('ได้งานแล้ว','เงินเดือน '+B(S.salary)+' มีรายได้ประจำแล้ว เงินก้อนจะได้ไม่ลดลง'))}else toast('ยังไม่มีที่ไหนเรียก')}},{l:'เรียนทำธุรกิจ 50,000',f:()=>{if(!spend(50000))return false;S.skill+=2;S.happy+=4}},{l:'ไม่สนใจ',f:()=>{S.stress+=8;S.happy-=4}}])},
  {w:()=>S.age>=40&&!S.parentSup?0.4:0,f:()=>M('พ่อแม่เกษียณแล้ว','พ่อแม่ไม่มีรายได้ประจำ จะส่งเงินให้ทุกเดือนไหม?',[{l:'ส่งเดือนละ 3,000',k:'pri',f:()=>{S.parentSup=3000;S.living+=3000;S.happy+=6}},{l:'ส่งไม่ไหว',f:()=>{S.parentSup=-1;S.happy-=8;S.stress+=5}}])}];
 function wed(c,h){if(!spend(c))return false;S.married=true;S.dating=false;S.partnerInc=Math.round(rnd(15,40))*1000;S.living+=Math.round(S.partnerInc*0.3);S.happy+=h;S.yr.fun+=c;log('แต่งงาน! คู่สมรสรายได้ '+B(S.partnerInc));
  push(M('แต่งงานแล้ว!',`คู่สมรสมีรายได้ ${B(S.partnerInc)}/เดือน ช่วยค่าใช้จ่ายบ้านครึ่งหนึ่ง (${B(S.partnerInc*0.5)}) ค่าใช้จ่ายครัวเรือนเพิ่มขึ้น ${B(S.partnerInc*0.3)}`))}
@@ -489,7 +618,7 @@ function dealBiz(){
 }
 function dealBond(){const t=pick(BONDS),y=t.y+rnd(-0.005,0.005);
  askNum('หุ้นกู้ออกใหม่: '+t.n,`ดอกเบี้ย ${(y*100).toFixed(2)}%/ปี จ่ายทุกเดือน (หักภาษี 15%) อายุ 3 ปี<br>${t.risk>0.005?'<b class="down">ความเสี่ยงผิดนัดชำระสูง</b>':'ความเสี่ยงผิดนัดชำระต่ำ'} · ขั้นต่ำ 10,000<br>จำนวนเงิน`,100000,v=>{if(v<10000)return false;if(!spend(v))return false;S.bonds.push({n:t.n,y,risk:t.risk,amt:v,m:36});log('ซื้อ '+t.n+' '+B(v))})}
-function evChance(){const r=Math.random();
+function evChance(){if(coOn()&&Math.random()<0.2)return coEvent();const r=Math.random();
  if(r<0.4)dealProp();else if(r<0.7)dealBiz();else if(r<0.85)dealBond();
  else{const s=pick(STOCKS.filter(x=>!x.c)),drop=rnd(0.15,0.3);S.mk.px[s.id]*=1-drop;
   push(M('หุ้นลดราคา',`${s.n} (${s.id}) ร่วง ${(drop*100).toFixed(0)}% จากข่าวลือที่ยังไม่ยืนยัน ราคาตอนนี้ ${S.mk.px[s.id].toFixed(2)} ฿`,[{l:'ไปหน้าหุ้น',k:'pri',f:()=>{tab='stk'}},{l:'ปิด'}]))}}
@@ -503,7 +632,7 @@ function evNews(){const r=Math.random();
  else if(r<0.65){const c=(Math.random()<0.6?1:-1)*rnd(0.04,0.1);S.mk.gold=Math.round(S.mk.gold*(1+c)/50)*50;push(M('ข่าวทองคำ','ราคาทองคำ '+pct(c)+' เป็น '+B(S.mk.gold)+' ต่อบาททองคำ'))}
  else if(r<0.82){const c=(Math.random()<0.5?1:-1)*rnd(0.03,0.08);S.props.forEach(p=>p.value*=1+c);push(M('ข่าวอสังหาริมทรัพย์','ราคาบ้านและที่ดินทั่วประเทศ '+pct(c)))}
  else{const c=rnd(0.05,0.12);STOCKS.forEach(s=>S.mk.px[s.id]*=1-c*s.b);push(M('ตลาดหุ้นร่วงทั้งกระดาน','แรงขายจากต่างประเทศ ดัชนีลดลงประมาณ '+(c*100).toFixed(0)+'%'))}}
-function evBiz(){if(!S.biz.length||Math.random()<0.4)return dealBiz();
+function evBiz(){if(coOn()&&Math.random()<0.75)return coEvent();if(!S.biz.length||Math.random()<0.4)return dealBiz();
  const b=pick(S.biz),r=Math.random();
  if(r<0.3){const g=Math.round(b.base*rnd(1,2));S.cash+=g;push(M(b.n+': เดือนนี้ขายดี','ได้กำไรพิเศษ '+B(g)))}
  else if(r<0.55){const c=cost(b.cost*rnd(0.03,0.1));S.cash-=c;S.stress+=5;push(M(b.n+': อุปกรณ์เสีย','ค่าซ่อม '+B(c)))}
@@ -511,7 +640,7 @@ function evBiz(){if(!S.biz.length||Math.random()<0.4)return dealBiz();
  else{const c=Math.round(b.cost*0.3);push(M(b.n+': โอกาสขยายกิจการ','ลงทุนเพิ่ม '+B(c)+' เพื่อเพิ่มกำไรประมาณ 25%',[{l:'ขยาย',k:'pri',f:()=>{if(!spend(c))return false;b.cost+=c;b.base=Math.round(b.base*1.25);b.base0=Math.round(b.base0*1.1);b.hrs+=4;log('ขยาย '+b.n)}},{l:'ไม่ขยาย'}]))}}
 function evJob(){
  if(S.retired){push(M('งาน: วัยเกษียณ','มีบริษัทเก่าชวนกลับไปเป็นที่ปรึกษาชั่วคราว',[{l:'รับงาน 3 เดือน',k:'pri',f:()=>{S.sideM=3;S.sideAmt=Math.max(8000,Math.round(S.ssBase*0.8));S.stress+=5}},{l:'พักผ่อนดีกว่า',f:()=>{S.stress-=10;S.happy+=5}}]));return}
- if(S.self){push(M('งาน: เจ้าของกิจการ','อยากพัฒนาตัวเองด้านไหน?',[{l:'อบรมการตลาดออนไลน์ 12,000',k:'pri',f:()=>{if(!spend(12000))return false;S.biz.forEach(b=>b.base=Math.round(b.base*1.06));S.skill++;log('อบรมการตลาด กำไรร้าน +6%')}},{l:'ไม่ทำอะไร'}]));return}
+ if(S.self){push(M('งาน: เจ้าของกิจการ','อยากพัฒนาตัวเองด้านไหน?',[{l:'อบรมการตลาดออนไลน์ 12,000',k:'pri',f:()=>{if(!spend(12000))return false;S.biz.forEach(b=>b.base=Math.round(b.base*1.06));if(coOn())S.co.base*=1.04;S.skill++;log('อบรมการตลาด ยอดขายเพิ่ม')}},{l:'ไม่ทำอะไร'}]));return}
  if(!S.employed){push(M('งาน: กำลังหางาน','ส่งใบสมัครเพิ่มเพื่อหางานเร็วขึ้น?',[{l:'สมัครงานเชิงรุก',k:'pri',f:()=>{if(Math.random()<(S.eco==='crisis'?0.2:0.5)+0.08*S.skill){S.unemp=0;S.employed=true;S.salary=Math.round(S.salary*rnd(0.95,1.15)/100)*100;log('ได้งานใหม่ '+B(S.salary));push(M('ได้งานแล้ว','เงินเดือน '+B(S.salary)))}else{S.stress+=5;toast('ยังไม่มีบริษัทตอบรับ')}}},{l:'รอไปก่อน'}]));return}
  const pr=Math.min(0.85,0.25+0.12*S.skill),pj=Math.min(0.8,0.3+0.1*S.skill);
  push(M('งาน: '+S.job,`เงินเดือนปัจจุบัน ${B(S.salary)} · ทักษะระดับ ${S.skill}`,[
@@ -525,7 +654,7 @@ function evRest(){push(M('พักผ่อน','เดือนนี้มี
 /* ---------- goal, turn, players ---------- */
 function goalProg(){const f=flows();
  if(G.goal==='free')return{t:'รายได้ passive ≥ รายจ่าย',p:f.need?f.passive/f.need:0,txt:`${B(f.passive)} / ${B(f.need)} ต่อเดือน`};
- if(G.goal==='rich')return{t:'ความมั่งคั่งสุทธิ 10 ล้าน',p:nw()/1e7,txt:`${B(nw())} / 10 ล้าน`};
+ if(G.goal==='rich'){const tg=S.goalRich||1e7;return{t:'ความมั่งคั่งสุทธิ '+fmt(tg),p:nw()/tg,txt:`${B(nw())} / ${B(tg)}`}}
  const tgt=S.living*12*25;return{t:'อายุ 60 มีสุทธิ ≥ '+fmt(tgt),p:nw()/tgt,txt:`${B(nw())} / ${B(tgt)}`}}
 function checkGoal(){if(S.goalHit)return;const g=goalProg();if(g.p>=1&&(G.goal!=='retire'||S.age>=60)){S.goalHit=S.age;S.happy+=20;log('บรรลุเป้าหมายชีวิต!');
  push(M('บรรลุเป้าหมายชีวิต!',`${esc(S.name)} ทำสำเร็จที่อายุ ${S.age} ปี<br>${g.t}: ${g.txt}<br><br>เล่นต่อได้จนอายุ 75`))}}
@@ -570,7 +699,7 @@ async function shareImg(){
 /* ---------- actions ---------- */
 function hold(id,q,c,loan){const h=S.st[id]||(S.st[id]={q:0,c:0,loan:0});h.q+=q;h.c+=c;h.loan=(h.loan||0)+(loan||0)}
 const ACT={
- load:n=>{const g=loadSlot(+n);if(!g)return;G=g;slot=+n;S=G.players[G.cur];tab='sum';startUI()},
+ load:n=>{const g=loadSlot(+n);if(!g)return;G=migrate(g);slot=+n;S=G.players[G.cur];tab='sum';startUI()},
  del:n=>push(M('ลบช่อง '+n+'?','เกมในช่องนี้จะหายถาวร',[{l:'ลบ',k:'pri',f:()=>{try{localStorage.removeItem(SKEY(n))}catch(e){}renderSetup()}},{l:'ยกเลิก'}])),
  tab:id=>{tab=id;render()},
  roll:()=>roll(),
@@ -602,9 +731,23 @@ const ACT={
  pvd:r=>{S.pvd.rate=+r;log('ปรับสะสม PVD เป็น '+Math.round(r*100)+'%');after()},
  sellP:i=>{const p=S.props[+i],d=S.debts.find(x=>x.pid===p.id),get=p.value*0.97-(d?d.bal:0);
   push(M('ขาย '+p.n,`ราคาตลาด ${B(p.value)} หักค่าธรรมเนียม 3%${d?' และปิดหนี้ '+B(d.bal):''}<br>ได้เงินสด ${B(get)}${p.own?'<br>ต้องกลับไปเช่าที่อยู่ ~'+B(6000*S.infl)+'/เดือน':''}`,[{l:'ขาย',k:'pri',f:()=>{S.cash+=get;S.props.splice(S.props.indexOf(p),1);if(d)S.debts.splice(S.debts.indexOf(d),1);if(p.own){S.rentPart=Math.round(6000*S.infl);S.living+=S.rentPart;S.happy-=8}log('ขาย '+p.n+' ได้ '+B(get))}},{l:'ยกเลิก'}]))},
- sellCar:()=>{if(!S.car)return;const v=Math.round(S.car.value*0.9),d=S.debts.find(x=>x.n==='สินเชื่อรถยนต์');push(M('ขายรถ',`ได้ ${B(v)}${d?' ปิดไฟแนนซ์ '+B(d.bal):''} ค่าใช้จ่ายรถ 2,500/เดือนหายไป`,[{l:'ขาย',k:'pri',f:()=>{S.cash+=v-(d?d.bal:0);if(d)S.debts.splice(S.debts.indexOf(d),1);S.car=null;S.living-=2500;S.happy-=5;log('ขายรถ')}},{l:'ยกเลิก'}]))},
+ sellCar:()=>{if(!S.car)return;const v=Math.round(S.car.value*0.9),d=S.debts.find(x=>x.n==='สินเชื่อรถยนต์');push(M('ขายรถ',`ได้ ${B(v)}${d?' ปิดไฟแนนซ์ '+B(d.bal):''} ค่าใช้จ่ายรถ 2,500/เดือนหายไป`,[{l:'ขาย',k:'pri',f:()=>{S.cash+=v-(d?d.bal:0);if(d)S.debts.splice(S.debts.indexOf(d),1);S.living-=S.car.run||2500;S.car=null;S.happy-=5;log('ขายรถ')}},{l:'ยกเลิก'}]))},
  sellB:i=>{const b=S.biz[+i],v=Math.round(bizVal(b)*rnd(0.85,1.1));push(M('ขายกิจการ '+b.n,'มีผู้สนใจให้ราคา '+B(v),[{l:'ขาย',k:'pri',f:()=>{S.cash+=v;S.biz.splice(+i,1);log('ขาย '+b.n+' ได้ '+B(v))}},{l:'ไม่ขาย'}]))},
  share:()=>shareImg(),
+ tips:()=>{const r=ROLE_TIPS[S.role]||(S.co?ROLE_TIPS.sme:null);if(r)push(M(r.t,r.b))},
+ lv:k=>{const o={save:0,norm:1,lux:2};if(o[k]<o[S.lv]){S.stress+=10;S.happy-=8;toast('ลดระดับการใช้ชีวิต ช่วงแรกจะเครียดหน่อย')}else if(o[k]>o[S.lv])S.happy+=5;S.lv=k;log('ปรับการใช้ชีวิตเป็น '+LV[k].n);after()},
+ farm:i=>{const p=S.props[+i];push(M('ทำเกษตรบนที่ดิน',`ปลูกไม้ผล/สวนกล้วยบน${esc(p.n)} ลงทุนครั้งแรก 40,000 ค่าดูแล 1,000/เดือน ได้รับยกเว้นภาษีที่ดินรกร้าง (บุคคลธรรมดาที่ทำเกษตรยกเว้นไม่เกิน 50 ล้าน)`,[{l:'ทำเกษตร',k:'pri',f:()=>{if(!spend(40000))return false;p.farm=true;p.fee=1000;log('เริ่มทำเกษตรบน'+p.n)}},{l:'ยกเลิก'}]))},
+ coHire:()=>{const c=S.co;if(c.cash<10000){toast('เงินบริษัทไม่พอ');return}c.cash-=10000;c.staff++;log('จ้างพนักงานเพิ่ม เป็น '+c.staff+' คน');after()},
+ coFire:()=>{const c=S.co;if(c.staff<=1)return;const sev=c.wage*4;push(M('เลิกจ้าง 1 คน',`จ่ายค่าชดเชยตามกฎหมาย ${B(sev)} (4 เดือน) ลดค่าจ้าง ${B(c.wage)}/เดือน กำลังผลิตลด ${B(c.cpp*c.p)}/เดือน`,[{l:'เลิกจ้าง',k:'pri',f:()=>{if(c.cash+c.odLim-c.od<sev){toast('เงินบริษัทไม่พอจ่ายค่าชดเชย');return false}c.cash-=sev;c.staff--;c.yp-=sev;S.stress+=6;coCover();log('เลิกจ้าง 1 คน เหลือ '+c.staff)}},{l:'ยกเลิก'}]))},
+ coPrice:d=>{const c=S.co;c.p=clamp(c.p*(d==='+'?1.05:0.95),0.7,1.5);log('ปรับราคาสินค้าเป็น '+Math.round(c.p*100)+'%');after()},
+ coMkt:v=>{S.co.mkt=+v;after()},
+ coDraw:v=>{S.co.draw=+v;log('ปรับเงินเดือนตัวเองเป็น '+B(+v));after()},
+ coIns:()=>{S.co.ins=!S.co.ins;after()},
+ coInj:()=>askNum('เติมเงินเข้าบริษัท',`เงินส่วนตัว ${B(S.cash)}<br>จำนวนเงิน`,100000,v=>{if(!spend(v))return false;S.co.cash+=v;coCover();log('เติมเงินบริษัท '+B(v))}),
+ coDiv:()=>{const c=S.co;askNum('ปันผลเข้ากระเป๋าตัวเอง',`เงินสดบริษัท ${B(c.cash)} · หักภาษีเงินปันผล 10%<br>จำนวนเงิน`,100000,v=>{if(v>c.cash){toast('เงินบริษัทไม่พอ');return false}c.cash-=v;S.cash+=v*0.9;log('ปันผลจากบริษัท '+B(v*0.9))})},
+ coLoan:()=>{const c=S.co;askNum('กู้ SME ระยะยาวในนามบริษัท','ดอกเบี้ย 7% ผ่อน 5 ปี สูงสุด 3 ล้าน ธนาคารดูกำไรปีที่แล้ว ไม่ปล่อยกู้ช่วงวิกฤต และคุณต้องค้ำประกันส่วนตัว<br>จำนวนเงิน',500000,v=>{if(v>3e6||coLoanBal(c)+v>4e6){toast('เกินวงเงิน');return false}if(S.eco==='crisis'||(c.lastYP!=null&&c.lastYP<0)){toast('ธนาคารไม่อนุมัติ');return false}c.loans.push(mkLoan('เงินกู้ SME',v,0.07,60));c.cash+=v;coCover();log('บริษัทกู้ SME '+B(v))})},
+ coOd:()=>{const c=S.co;if(!c.od)return;askNum('คืน OD',`ใช้ OD อยู่ ${B(c.od)} · เงินสดบริษัท ${B(c.cash)}`,Math.floor(Math.min(c.od,Math.max(0,c.cash))),v=>{v=Math.min(v,c.od,c.cash);if(v<=0)return false;c.od-=v;c.cash-=v})},
+ coSell:()=>{const c=S.co,v=Math.round((coVal()+Math.max(0,c.lastYP||0)*3)*rnd(0.85,1.05));push(M('ขายกิจการ '+c.n,`ผู้ซื้อให้ราคา ${B(v)} (ส่วนของเจ้าของ + กำไรปีที่แล้ว ×3) หักภาษีราว 10%`,[{l:'ขาย',k:'pri',f:()=>{if(v<=0){toast('ไม่มีใครซื้อในราคานี้');return false}S.cash+=v*0.9;c.closed=true;c.sold=true;S.self=S.biz.length>0;S.job='นักลงทุน';log('ขายกิจการได้ '+B(v*0.9))}},{l:'ไม่ขาย'}]))},
  restart:()=>push(M('ออกจากเกม?','กลับไปหน้าแรก เกมนี้ยังอยู่ในช่องบันทึก',[{l:'กลับหน้าแรก',k:'pri',f:()=>{save();G=null;S=null;Q.length=0;$('#game').hidden=true;$('#setup').hidden=false;renderSetup()}},{l:'ยกเลิก'}]))};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];if(f)f(b.dataset.id)});
 $('#startBtn').onclick=newGame;
@@ -628,13 +771,18 @@ function pSum(f){const g=goalProg();
  return `<div class="card"><h4>${esc(S.name)}</h4>
  ${R2('เงินสด',B(S.cash))+R2('กระแสเงินสด/เดือน',sg(f.cf))+R2('รายได้/เดือน',B(f.inc))+R2('รายจ่าย/เดือน','-'+fmt(f.exp))+R2('สินทรัพย์',B(assets()))+R2('หนี้สิน',B(liab()))+R2('รายได้ passive',B(f.passive)+'/ด.')+R2('เวลาว่าง',freeH()+' ชม./สัปดาห์')+R2('ค่าแรงต่อชั่วโมง',S.employed?B(S.salary/176):'-')+R2('อารมณ์',`<span class="${S.happy>=40?'up':'down'}">${mood(S.happy)} (${Math.round(S.happy)})</span>`)+R2('ความเครียด',`<span class="${S.stress<50?'up':'down'}">${strL(S.stress)} (${Math.round(S.stress)})</span>`)+R2('เวลาในเกม',Math.floor(S.months/12)+' ปี '+S.months%12+' เดือน')+R2('ระดับความยาก',DIFF[G.diff].n)}</div>
  ${G.players.length>1?`<div class="card"><h4>อันดับผู้เล่น</h4>${[...G.players].sort((a,b)=>netOf(b)-netOf(a)).map((p,i)=>R2(`${i+1}. <i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${COLORS[p.ci]}"></i> ${esc(p.name)} · อายุ ${p.age}${p.over?' (ล้ม)':''}`,B(netOf(p)))).join('')}</div>`:''}
+ ${(()=>{const lq=liquid(),bn=burnOf(f),m=bn>0?lq/bn:Infinity,rw=coRunway();
+  return `<div class="card"><h4>เอาตัวรอด</h4>${R2('เงินที่ใช้ได้ทันที',B(lq))+R2('ถ้าไม่มีรายได้จากงาน ต้องดึงเงินออม',bn>0?B(bn)+'/เดือน':'ไม่ต้อง')}
+  <div class="row"><span>เงินพอใช้อีก</span><b class="num ${m<24?'down':'up'}">${bn>0?ymTxt(m):'ตลอดไป (passive พอ)'}</b></div>
+  ${coOn()?`<div class="row"><span>บริษัทอยู่ได้แม้ไม่มียอดขาย</span><b class="num ${rw<3?'down':'up'}">${rw.toFixed(1)} เดือน</b></div>`:''}
+  ${ROLE_TIPS[S.role]?'<button class="sm" data-a="tips" style="margin-top:8px">เคล็ดลับเอาตัวรอด</button>':''}</div>`})()}
  <div class="card"><h4>เป้าหมาย: ${g.t}</h4><div class="note">${g.txt} · ${Math.min(999,Math.round(g.p*100))}%</div><div class="bar"><i style="width:${clamp(g.p*100,0,100)}%"></i></div></div>
  <div class="card"><h4>ความมั่งคั่งสุทธิ</h4><div class="fig"><svg id="nwsvg" role="img" aria-label="กราฟความมั่งคั่งสุทธิ"></svg></div></div>
  ${S.lessons.length?`<div class="card"><h4>บทเรียนปีที่แล้ว</h4>${S.lessons.map(l=>`<div class="lesson ${l[0]==='good'?'good':''}">${l[1]}</div>`).join('')}</div>`:''}
  <div class="card"><h4>รางวัล ${Object.keys(S.ach).length}/${ACH.length}</h4><div class="chips">${ACH.map(a=>`<span class="chip ${S.ach[a.id]?'got':''}">${a.n}${S.ach[a.id]?' · '+S.ach[a.id]:''}</span>`).join('')}</div></div>
  <div class="card"><h4>รายรับ-รายจ่ายต่อเดือน</h4>
- ${R2('เงินเดือน',B(f.salary))+(f.partner?R2('คู่สมรสช่วย',B(f.partner)):'')+(f.side?R2('งานเสริม',B(f.side)):'')+R2('กำไรธุรกิจ',sg(f.biz))+R2('ค่าเช่า',B(f.rent))+R2('ปันผล (หัก 10%)',B(f.div))+R2('ดอกเบี้ยเงินฝาก/หุ้นกู้',B(f.int+f.bond))+(f.pension?R2('บำนาญประกันสังคม',B(f.pension)):'')}
- ${R2('ค่าครองชีพ','-'+fmt(f.living))+(f.kids?R2('ค่าเลี้ยงดูลูก','-'+fmt(f.kids)):'')+R2('ประกันสังคม','-'+fmt(f.ss))+(f.pvd?R2('ออม PVD','-'+fmt(f.pvd)):'')+R2('ผ่อนหนี้','-'+fmt(f.debt))+(f.pfee?R2('ส่วนกลาง/ซ่อมบ้าน','-'+fmt(f.pfee)):'')+(f.ins?R2('เบี้ยประกันสุขภาพ','-'+fmt(f.ins)):'')+(f.mInt?R2('ดอกเบี้ยมาร์จิน','-'+fmt(f.mInt)):'')+(f.sFee?R2('ค่ายืมหุ้นชอร์ต+ปันผล','-'+fmt(f.sFee)):'')}
+ ${R2('เงินเดือน',B(f.salary))+(f.draw?R2('เงินเดือนจากบริษัท',B(f.draw)):'')+(f.partner?R2('คู่สมรสช่วย',B(f.partner)):'')+(f.side?R2('งานเสริม',B(f.side)):'')+R2('กำไรธุรกิจ',sg(f.biz))+R2('ค่าเช่า',B(f.rent))+R2('ปันผล (หัก 10%)',B(f.div))+R2('ดอกเบี้ยเงินฝาก/หุ้นกู้',B(f.int+f.bond))+(f.pension?R2('บำนาญประกันสังคม',B(f.pension)):'')}
+ ${R2('ค่าครองชีพ','-'+fmt(f.living))+(f.lux?R2('ระดับการใช้ชีวิต ('+LV[S.lv].n+')',f.lux>0?'-'+fmt(f.lux):'+'+fmt(-f.lux)):'')+(f.kids?R2('ค่าเลี้ยงดูลูก','-'+fmt(f.kids)):'')+R2('ประกันสังคม','-'+fmt(f.ss))+(f.pvd?R2('ออม PVD','-'+fmt(f.pvd)):'')+R2('ผ่อนหนี้','-'+fmt(f.debt))+(f.pfee?R2('ส่วนกลาง/ซ่อมบ้าน','-'+fmt(f.pfee)):'')+(f.ins?R2('เบี้ยประกันสุขภาพ','-'+fmt(f.ins)):'')+(f.mInt?R2('ดอกเบี้ยมาร์จิน','-'+fmt(f.mInt)):'')+(f.sFee?R2('ค่ายืมหุ้นชอร์ต+ปันผล','-'+fmt(f.sFee)):'')}
  <p class="note">ภาษีปีที่แล้ว ${B(S.lastTax)} · DSR ${dsrInc()?Math.round(debtPay()/dsrInc()*100):0}% · MRR ${(S.mrr*100).toFixed(2)}%</p></div>
  <div class="card"><h4>หนี้สิน</h4>${S.debts.length?S.debts.map((d,i)=>`<div class="item"><div class="info"><b>${esc(d.n)}</b><small>คงเหลือ ${B(d.bal)} · ${(d.r*100).toFixed(2)}%/ปี${d.promo>0?' (คงที่อีก '+d.promo+' ด.)':d.mort?' (ลอยตัว)':''} · ผ่อน ${B(d.pay)} · อีก ${Math.ceil(d.left/12)} ปี</small></div><div class="btns"><button class="sm" data-a="payD" data-id="${i}">โปะ</button>${d.mort&&!(d.promo>0)&&!d.n.includes('ที่ดิน')?`<button class="sm" data-a="refi" data-id="${i}">รีไฟแนนซ์</button>`:''}</div></div>`).join(''):'<p class="mute" style="margin:0">ไม่มีหนี้</p>'}
  <div style="margin-top:8px"><button class="sm" data-a="loan">กู้สินเชื่อส่วนบุคคล</button></div></div>
@@ -647,16 +795,33 @@ function pJob(f){const pen=S.ssM>=180?Math.round(S.ssBase*(0.2+0.015*Math.floor(
  ${S.self?'':`<div class="card"><h4>กองทุนสำรองเลี้ยงชีพ (PVD)</h4>${R2('ยอดสะสม',B(S.pvd.bal))+R2('สะสมเดือนละ',B(f.pvd)+' + นายจ้างสมทบ '+B(Math.min(f.pvd,S.salary*0.05)))}
  ${S.retired?'':`<p class="note" style="margin:8px 0 6px">อัตราสะสมของคุณ (นายจ้างสมทบสูงสุด 5%) ลดหย่อนภาษีได้ ไม่เสียภาษีตอนรับเงินเกษียณ</p><div class="seg">${[0,0.03,0.05,0.1,0.15].map(r=>`<button class="sm ${S.pvd.rate===r?'on':''}" data-a="pvd" data-id="${r}">${r*100}%</button>`).join('')}</div>`}</div>
  <div class="card"><h4>ประกันสังคม มาตรา 33</h4>${R2('ส่งมาแล้ว',Math.floor(S.ssM/12)+' ปี '+S.ssM%12+' เดือน')+R2('บำนาญที่จะได้ตอนอายุ 60',S.pension?B(S.pension)+'/เดือน':pen?B(pen)+'/เดือน':'ต้องส่งครบ 15 ปีก่อน')}<p class="note">บำนาญ 20% ของค่าจ้างเฉลี่ย (เพดาน 15,000) บวก 1.5% ต่อทุกปีที่ส่งเกิน 15 ปี</p></div>`}`}
-function pFam(f){return `<div class="card"><h4>สถานะครอบครัว</h4>${R2('สถานะ',S.married?'แต่งงานแล้ว':S.dating?'กำลังคบหา ('+S.dateM+' เดือน)':'โสด')+(S.married?R2('รายได้คู่สมรส',B(S.partnerInc))+R2('คู่สมรสช่วยค่าบ้าน',B(f.partner)):'')+R2('ค่าเลี้ยงดูลูกรวม',B(f.kids)+'/เดือน')+R2('ส่งเงินให้พ่อแม่',S.parentSup>0?B(S.parentSup)+'/เดือน':'-')}
+function pFam(f){return `<div class="card"><h4>ระดับการใช้ชีวิต</h4><div class="seg">${Object.entries(LV).map(([k,v])=>`<button class="sm ${S.lv===k?'on':''}" data-a="lv" data-id="${k}">${v.n}</button>`).join('')}</div>
+ <p class="note" style="margin-bottom:0">ส่วนเพิ่ม/ลดจากค่าครองชีพ ${f.lux>0?'-'+fmt(f.lux):'+'+fmt(-f.lux)}/เดือน · หรูหรามีความสุขง่ายกว่า แต่ลดระดับลงทีหลังจะเครียด</p></div>
+ <div class="card"><h4>สถานะครอบครัว</h4>${R2('สถานะ',S.married?'แต่งงานแล้ว':S.dating?'กำลังคบหา ('+S.dateM+' เดือน)':'โสด')+(S.married?R2('รายได้คู่สมรส',B(S.partnerInc))+R2('คู่สมรสช่วยค่าบ้าน',B(f.partner)):'')+R2('ค่าเลี้ยงดูลูกรวม',B(f.kids)+'/เดือน')+R2('ส่งเงินให้พ่อแม่',S.parentSup>0?B(S.parentSup)+'/เดือน':'-')}
  <p class="note">เจอคนรู้ใจ แต่งงาน และมีลูก จะมาจากช่อง “ชีวิต” ลูกคนแรกลดหย่อน 30,000 คนต่อไป 60,000</p></div>
  <div class="card"><h4>ลูก</h4>${S.kids.length?S.kids.map(k=>`<div class="item"><div class="info"><b>${esc(k.n)} · ${k.age} ขวบ</b><small>${k.age<3?'วัยเด็กเล็ก':k.age<18?(k.school==='private'?'โรงเรียนเอกชน':'โรงเรียนรัฐ'):k.uni==='work'?'ทำงานแล้ว':k.uni==='private'?'มหาวิทยาลัยเอกชน':'มหาวิทยาลัยรัฐ'} · ${B(kidCost(k)*S.infl)}/เดือน</small></div></div>`).join(''):'<p class="mute" style="margin:0">ยังไม่มีลูก</p>'}</div>
  <div class="card"><h4>ที่อยู่อาศัยและรถ</h4>${R2('ที่อยู่',S.props.some(p=>p.own)?'บ้านของตัวเอง':'เช่า '+B(S.rentPart)+'/เดือน')}
  ${S.car?`<div class="item"><div class="info"><b>${esc(S.car.n)}</b><small>มูลค่า ${B(S.car.value)} · ค่าใช้รถรวมในค่าครองชีพ</small></div><button class="sm" data-a="sellCar">ขายรถ</button></div>`:R2('รถยนต์','ไม่มี')}
  <p class="note">โอกาสซื้อบ้านอยู่เองจะมาจากช่อง “โอกาส” ซื้อแล้วไม่ต้องจ่ายค่าเช่าที่พัก</p></div>`}
-function pBiz(){return `<div class="card"><h4>ธุรกิจของคุณ</h4>${S.biz.length?S.biz.map((b,i)=>`<div class="item"><div class="info"><b>${esc(b.n)}</b><small>ลงทุน ${B(b.cost)} · กำไรเฉลี่ย ${B(b.base)} · เดือนนี้ ${sg(b.cf)} · ${b.hrs} ชม./สัปดาห์</small></div><button class="sm" data-a="sellB" data-id="${i}">ขาย</button></div>`).join(''):'<p class="mute" style="margin:0">ยังไม่มีธุรกิจ</p>'}
+function pCo(){const c=S.co;if(!c)return '';if(c.closed)return `<div class="card"><h4>${esc(c.n)}</h4><p class="mute" style="margin:0">${c.sold?'ขายกิจการไปแล้ว':'ปิดกิจการแล้ว'}</p></div>`;
+ const L=c.last,rw=coRunway();
+ return `<div class="card"><h4>${esc(c.n)}</h4>
+ ${R2('เงินสดบริษัท',B(c.cash))+R2('ใช้ OD',B(c.od)+' / '+fmt(c.odLim))+R2('ลูกหนี้การค้ารอเก็บ',B(arSum(c)))+R2('เงินกู้บริษัท',B(coLoanBal(c)))+R2('เครื่องจักร/สต็อก',B(c.eq))+R2('มูลค่าส่วนของเจ้าของ',B(coVal()))}
+ <div class="row"><span>อยู่ได้แม้ไม่มียอดขาย</span><b class="num ${rw<3?'down':'up'}">${rw.toFixed(1)} เดือน</b></div><div class="bar"><i style="width:${clamp(rw/6*100,0,100)}%;background:${rw<3?'var(--down)':'var(--up)'}"></i></div>
+ <p class="note">ควรมีอย่างน้อย 3 เดือน = (เงินสด + วงเงิน OD ที่เหลือ) ÷ รายจ่ายคงที่ต่อเดือน ${B(coFixedOut(c))}</p></div>
+ <div class="card"><h4>งบเดือนที่แล้ว</h4>${L?R2('ความต้องการของตลาด',B(L.dem))+R2('กำลังผลิตสูงสุด',B(L.cap))+R2('ยอดขาย ('+Math.round(L.util*100)+'% ของกำลังผลิต)',B(L.rev))+R2('ต้นทุนสินค้า','-'+fmt(L.cogs))+R2('เงินเดือนพนักงาน','-'+fmt(L.pay))+R2('คงที่ + เงินเดือนคุณ + การตลาด','-'+fmt(L.fix))+R2('ดอกเบี้ย + ค่าเสื่อม','-'+fmt(L.fin+L.dep))+R2('กำไร (ขาดทุน)',sg(L.profit)):'<p class="mute" style="margin:0 0 6px">ทอยลูกเต๋าเพื่อเริ่มดำเนินงาน</p>'}
+ ${R2('กำไรสะสมปีนี้',sg(c.yp))+R2('ภาษีนิติบุคคลปีที่แล้ว',B(c.lastTax||0))}<p class="note">ขายได้เงินสดทันที 40% อีก 60% ลูกค้าจ่ายหลัง ${c.credit} เดือน</p></div>
+ <div class="card"><h4>บริหารบริษัท</h4>
+ <div class="item"><div class="info"><b>พนักงาน ${c.staff} คน</b><small>ค่าจ้างเฉลี่ย ${B(c.wage)} · ผลิตได้คนละ ${B(c.cpp*c.p)}/เดือน · จ้างเพิ่มมีค่ารับสมัคร 10,000 · เลิกจ้างจ่ายชดเชย 4 เดือน</small></div><div class="btns"><button class="sm" data-a="coHire">จ้าง +1</button><button class="sm" data-a="coFire" ${c.staff>1?'':'disabled'}>เลิกจ้าง</button></div></div>
+ <div class="item"><div class="info"><b>ราคาสินค้า ${Math.round(c.p*100)}%</b><small>กำไรขั้นต้น ${Math.round((1-(1-c.gm)/c.p)*100)}% · ขึ้นราคาแล้วลูกค้าลด</small></div><div class="btns"><button class="sm" data-a="coPrice" data-id="-">ลด 5%</button><button class="sm" data-a="coPrice" data-id="+">ขึ้น 5%</button></div></div>
+ <p style="margin:10px 0 4px">งบการตลาด/เดือน</p><div class="seg">${[0,20000,50000,100000].map(v=>`<button class="sm ${c.mkt===v?'on':''}" data-a="coMkt" data-id="${v}">${fmt(v)}</button>`).join('')}</div>
+ <p style="margin:10px 0 4px">เงินเดือนตัวเองจากบริษัท</p><div class="seg">${[0,30000,60000,100000].map(v=>`<button class="sm ${c.draw===v?'on':''}" data-a="coDraw" data-id="${v}">${fmt(v)}</button>`).join('')}</div>
+ <div class="item"><div class="info"><b>ประกันธุรกิจ ${c.ins?'(มี)':'(ไม่มี)'}</b><small>8,000/เดือน คุ้มครองไฟไหม้/น้ำท่วม 80%</small></div><button class="sm" data-a="coIns">${c.ins?'ยกเลิก':'ทำประกัน'}</button></div>
+ <div class="seg" style="margin-top:8px"><button class="sm" data-a="coInj">เติมเงินเข้าบริษัท</button><button class="sm" data-a="coDiv">ปันผลเข้ากระเป๋า</button><button class="sm" data-a="coLoan">กู้ SME</button><button class="sm" data-a="coOd" ${c.od?'':'disabled'}>คืน OD</button><button class="sm" data-a="coSell">ขายกิจการ</button><button class="sm" data-a="tips">เคล็ดลับเอาตัวรอด</button></div></div>`}
+function pBiz(){return pCo()+`<div class="card"><h4>${S.co?'ธุรกิจอื่นๆ':'ธุรกิจของคุณ'}</h4>${S.biz.length?S.biz.map((b,i)=>`<div class="item"><div class="info"><b>${esc(b.n)}</b><small>ลงทุน ${B(b.cost)} · กำไรเฉลี่ย ${B(b.base)} · เดือนนี้ ${sg(b.cf)} · ${b.hrs} ชม./สัปดาห์</small></div><button class="sm" data-a="sellB" data-id="${i}">ขาย</button></div>`).join(''):'<p class="mute" style="margin:0">ยังไม่มีธุรกิจ</p>'}
  <p class="note">โอกาสซื้อธุรกิจมาจากช่อง “ธุรกิจ” และ “โอกาส” ถ้าเวลาว่างต่ำกว่า 10 ชม./สัปดาห์ ความเครียดจะพุ่ง เศรษฐกิจถดถอยกำไรลด 30% วิกฤตลด 50%</p></div>`}
 function pInv(){const gq=S.gold.q,gc=S.mk.gold-S.mk.goldPrev;
- return `<div class="card"><h4>อสังหาริมทรัพย์</h4>${S.props.length?S.props.map((p,i)=>{const d=S.debts.find(x=>x.pid===p.id);return `<div class="item"><div class="info"><b>${esc(p.n)}</b><small>มูลค่า ${B(p.value)} · ${p.own?'อยู่เอง':p.land?'ไม่มีค่าเช่า':'ค่าเช่า '+B(p.rent)+(p.vacant?' (เดือนนี้ว่าง)':'')} · หนี้ ${B(d?d.bal:0)}</small></div><button class="sm" data-a="sellP" data-id="${i}">ขาย</button></div>`}).join(''):'<p class="mute" style="margin:0">ยังไม่มี รอช่อง “โอกาส”</p>'}</div>
+ return `<div class="card"><h4>อสังหาริมทรัพย์</h4>${S.props.length?S.props.map((p,i)=>{const d=S.debts.find(x=>x.pid===p.id);return `<div class="item"><div class="info"><b>${esc(p.n)}</b><small>มูลค่า ${B(p.value)} · ${p.own?'อยู่เอง':p.land?(p.farm?'ทำเกษตร ยกเว้นภาษีที่ดิน':'ที่ดินรกร้าง ภาษี '+(Math.min(3,0.3*(1+Math.floor((p.held||0)/36)))).toFixed(1)+'%/ปี'):'ค่าเช่า '+B(p.rent)+(p.vacant?' (เดือนนี้ว่าง)':'')} · หนี้ ${B(d?d.bal:0)}</small></div><div class="btns">${p.land&&!p.farm?`<button class="sm" data-a="farm" data-id="${i}">ทำเกษตร</button>`:''}<button class="sm" data-a="sellP" data-id="${i}">ขาย</button></div></div>`}).join(''):'<p class="mute" style="margin:0">ยังไม่มี รอช่อง “โอกาส”</p>'}</div>
  <div class="card"><h4>ทองคำแท่ง</h4><div class="item"><div class="info"><b>${B(S.mk.gold)} / บาททองคำ <span class="${gc>=0?'up':'down'}" style="font-size:14px">${gc>=0?'+':''}${fmt(gc)}</span></b><small>ถือ ${gq} บาท · มูลค่า ${B(gq*S.mk.gold)} · ทุน ${B(S.gold.c)}</small></div><div class="btns"><button class="sm" data-a="buyG">ซื้อ</button><button class="sm" data-a="sellG" ${gq?'':'disabled'}>ขาย</button></div></div></div>
  <div class="card"><h4>กองทุนรวมและ ETF</h4>${FUNDS.map(f=>{const h=S.fd[f.id],n=S.mk.nav[f.id];return `<div class="item"><div class="info"><b>${f.n}</b><small>NAV ${n.toFixed(4)} ${pct(n/S.mk.navPrev[f.id]-1)} · ${f.r}${h?` · ถือ ${B(h.u*n)} (${sg(h.u*n-h.c)})`:''}</small></div><div class="btns"><button class="sm" data-a="buyF" data-id="${f.id}">ซื้อ</button><button class="sm" data-a="sellF" data-id="${f.id}" ${h?'':'disabled'}>ขาย</button></div></div>`}).join('')}
  <p class="note">ปีนี้ซื้อ SSF/RMF แล้ว ${B(S.yr.taxFund)} · Thai ESG ${B(S.yr.esg)}</p></div>
